@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 카드 실험실</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1f2430; --sub:#5b6270; --line:#e2ded5;
+  --blue:#2f6fde; --blue-soft:#e6efff; --green:#1f9d63; --green-soft:#e2f5ec;
+  --red:#d6453d; --red-soft:#fde8e6; --amber:#d98a00; --amber-soft:#fff3d6;
+  --violet:#7b4fd6; --violet-soft:#efe8ff;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:17px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+header{background:#1f2430;color:#fff;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{font-size:22px;margin:0;letter-spacing:-.3px}
+header h1 small{font-weight:400;opacity:.7;font-size:15px;margin-left:8px}
+.tabs{display:flex;gap:6px}
+.tab{background:transparent;border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 18px;font-weight:700}
+.tab.on{background:#fff;color:#1f2430;border-color:#fff}
+.hdr-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.seg button{background:transparent;border:0;color:#fff;padding:6px 14px;border-radius:999px;font-weight:700}
+.seg button.on{background:#ffd34d;color:#1f2430}
+header input.team{background:rgba(255,255,255,.12);border:0;border-radius:999px;color:#fff;padding:8px 14px;width:150px;font:inherit}
+header input.team::placeholder{color:rgba(255,255,255,.6)}
+main{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+.steps{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.step{flex:1;min-width:180px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--sub)}
+.step b{display:block;color:var(--ink);font-size:18px}
+.step.on{border-color:var(--blue);background:var(--blue-soft)}
+.step.done{border-color:var(--green);background:var(--green-soft)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.panel h2{margin:0 0 6px;font-size:21px}
+.panel p.hint{margin:0 0 12px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.pcard{background:#fbfaf7;border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center;position:relative}
+.pcard svg{width:100%;height:auto;display:block;background:#fff;border-radius:10px}
+.pcard .no{position:absolute;top:8px;left:10px;font-weight:800;color:var(--sub);font-size:14px}
+.lbl{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:999px;font-weight:800;font-size:15px}
+.lbl.manse{background:var(--amber-soft);color:#8a5a00}
+.lbl.squat{background:var(--violet-soft);color:var(--violet)}
+.lbl.stand{background:var(--blue-soft);color:var(--blue)}
+.pcard.nn{border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-soft)}
+.filter{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-weight:700;color:var(--sub)}
+.chip.on{border-color:var(--ink);color:var(--ink)}
+textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff}
+textarea:focus,input:focus{outline:none;border-color:var(--blue)}
+.big{background:var(--blue);color:#fff;border:0;border-radius:14px;padding:12px 22px;font-weight:800;font-size:18px}
+.big:disabled{background:#b9c3d6;cursor:not-allowed}
+.big.green{background:var(--green)}
+.ghost{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;color:var(--sub)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tcard{background:#fbfaf7;border:2px solid var(--line);border-radius:16px;padding:10px}
+.tcard svg{width:100%;height:auto;background:#fff;border-radius:10px;display:block}
+.tcard h3{margin:2px 0 8px;font-size:17px}
+.pick{display:flex;gap:6px;margin-top:8px}
+.pick button{flex:1;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-weight:800}
+.pick button.on.manse{background:var(--amber-soft);border-color:var(--amber);color:#8a5a00}
+.pick button.on.squat{background:var(--violet-soft);border-color:var(--violet);color:var(--violet)}
+.pick button.on.stand{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.pick button:disabled{cursor:default}
+.tcard.ok{border-color:var(--green);background:var(--green-soft)}
+.tcard.no{border-color:var(--red);background:var(--red-soft)}
+.res{margin-top:8px;font-weight:800}
+.res.ok{color:var(--green)} .res.no{color:var(--red)}
+.why{margin-top:6px;font-size:15px;color:var(--sub)}
+.knn{margin-top:8px;font-size:15px;background:var(--violet-soft);border-radius:10px;padding:8px 10px;color:#4a2d8f}
+.score{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.score .num{font-size:46px;font-weight:900;color:var(--green);line-height:1}
+.score .formula{font-size:18px;color:var(--sub)}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
+.toggles label{display:flex;gap:6px;align-items:center;font-weight:700;color:var(--sub);cursor:pointer}
+.toggles input{width:18px;height:18px}
+.note{background:var(--amber-soft);border-radius:12px;padding:10px 14px;color:#6b4800;font-size:15px}
+/* 판별 카드 */
+.dlist{display:grid;grid-template-columns:260px 1fr;gap:16px}
+@media (max-width:860px){.dlist{grid-template-columns:1fr}}
+.dnav{display:flex;flex-direction:column;gap:8px}
+.dnav button{text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.dnav button.on{border-color:var(--blue);background:var(--blue-soft)}
+.dnav .tag{font-size:13px;padding:2px 8px;border-radius:999px;background:#eee;color:var(--sub);white-space:nowrap}
+.dnav .tag.real{background:var(--green-soft);color:var(--green)}
+.dnav .tag.fake{background:var(--red-soft);color:var(--red)}
+.dnav .tag.unk{background:var(--amber-soft);color:#8a5a00}
+.post{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;max-width:560px}
+.post .ph{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.post .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:none}
+.post .who{font-weight:800;line-height:1.2}
+.post .who small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.post .pb{padding:12px 14px;white-space:pre-line}
+.post .pf{padding:8px 14px;border-top:1px solid var(--line);color:var(--sub);font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.post .fake-ex{background:#f1f1f1;color:#777;font-size:12px;text-align:center;padding:4px}
+.post.chat .pb{background:#b2c7da}
+.bubble{background:#fff;border-radius:4px 14px 14px 14px;padding:10px 12px;display:inline-block;max-width:92%}
+.checks{margin-top:14px;display:flex;flex-direction:column;gap:10px;max-width:640px}
+.ck{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ck .q{flex:1;min-width:240px;font-weight:700}
+.ck .q small{display:block;font-weight:400;color:var(--sub);font-size:14px}
+.ox{display:flex;gap:6px}
+.ox button{width:52px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 0;font-weight:900}
+.ox button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.verdict{display:flex;gap:8px;margin-top:6px}
+.verdict button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font-weight:900;font-size:17px}
+.verdict button.on.real{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.verdict button.on.fake{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.verdict button.on.unk{background:var(--amber-soft);border-color:var(--amber);color:#8a5a00}
+.verdict button:disabled{cursor:default}
+.answer{margin-top:14px;border-radius:14px;padding:12px 16px;max-width:640px}
+.answer.match{background:var(--green-soft)}
+.answer.diff{background:var(--amber-soft)}
+.answer b{font-size:18px}
+.answer ul{margin:6px 0 0;padding-left:20px}
+select{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(20,24,32,.45);display:grid;place-items:center;z-index:20}
+.modal .box{background:#fff;border-radius:18px;padding:22px 24px;max-width:420px;width:92%}
+.modal .box h3{margin:0 0 8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI 카드 실험실<small>사람 학습기 · 진짜? 가짜? 판별</small></h1>
+  <div class="tabs">
+    <button class="tab on" data-tab="learn">① 사람 학습기</button>
+    <button class="tab" data-tab="judge">② 판별 카드</button>
+  </div>
+  <div class="hdr-right">
+    <input class="team" id="team" type="text" placeholder="모둠 이름" maxlength="12">
+    <div class="seg" id="levelSeg">
+      <button data-level="e" class="on">초등</button>
+      <button data-level="m">중등</button>
+    </div>
+    <button class="ghost" id="resetBtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)">처음부터</button>
+  </div>
+</header>
+
+<main>
+<!-- ============ 사람 학습기 ============ -->
+<section id="learn">
+  <div class="steps">
+    <div class="step" id="st1"><b>1단계 · 학습하기</b>학습 카드 12장으로 규칙 찾기</div>
+    <div class="step" id="st2"><b>2단계 · 시험하기</b>처음 보는 카드 4장 판정</div>
+    <div class="step" id="st3"><b>3단계 · 돌아보기</b>정확도와 헷갈린 카드</div>
+  </div>
+
+  <div class="panel">
+    <h2>학습 카드 12장 <span style="font-weight:400;color:var(--sub);font-size:16px">= 학습 데이터 (정답이 붙어 있어요)</span></h2>
+    <p class="hint">점과 선만 보고 만세 · 스쿼트 · 서 있기를 구별하는 규칙을 찾아보세요.</p>
+    <div class="toggles" id="mToggles" hidden>
+      <label><input type="checkbox" id="tgGrid"> 좌표 격자 보기</label>
+      <label><input type="checkbox" id="tgAngle"> 관절 각도 보기</label>
+    </div>
+    <div class="filter" id="filter">
+      <button class="chip on" data-f="all">전체</button>
+      <button class="chip" data-f="manse">만세</button>
+      <button class="chip" data-f="squat">스쿼트</button>
+      <button class="chip" data-f="stand">서 있기</button>
+    </div>
+    <div class="grid" id="trainGrid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>우리 모둠의 규칙 <span style="font-weight:400;color:var(--sub);font-size:16px">= 모델</span></h2>
+    <p class="hint" id="ruleHint">예: "양쪽 손목 점이 코보다 위에 있으면 만세", "엉덩이 점이 무릎 가까이 내려오면 스쿼트"</p>
+    <textarea id="rule" rows="3" placeholder="규칙을 적어 주세요. 다 적어야 시험을 시작할 수 있어요."></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="big" id="startTest" disabled>규칙 완성! 시험 시작하기</button>
+      <span id="startMsg" style="color:var(--sub)">규칙을 적으면 버튼이 켜져요. 시험 카드는 그 전까지 볼 수 없어요.</span>
+    </div>
+  </div>
+
+  <div class="panel" id="testPanel" hidden>
+    <h2>시험 카드 4장 <span style="font-weight:400;color:var(--sub);font-size:16px">= 테스트 데이터 (처음 보는 카드)</span></h2>
+    <p class="hint">우리 규칙으로만 판정하세요. 4장을 모두 고르면 채점할 수 있어요.</p>
+    <div class="tests" id="testGrid"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="big green" id="gradeBtn" disabled>채점하기</button>
+    </div>
+  </div>
+
+  <div class="panel" id="scorePanel" hidden>
+    <h2>결과</h2>
+    <div class="score">
+      <div class="num" id="accNum">0%</div>
+      <div class="formula" id="accFormula"></div>
+    </div>
+    <p style="margin:12px 0 6px;font-weight:700">가장 헷갈린 카드는 무엇이었나요? 왜 그랬을까요?</p>
+    <textarea id="reflect" rows="2" placeholder="예: 옆모습 카드는 학습 카드에 없어서 규칙이 맞지 않았다."></textarea>
+    <div class="note" style="margin-top:12px" id="takeaway">학습 카드는 데이터, 우리 규칙은 모델, 시험 카드는 테스트예요. 학습에 없던 모양(옆모습, 팔 반만 든 자세, 가려진 관절)은 AI도 헷갈려요. 더 다양한 데이터를 넣으면 정확도가 올라가요.</div>
+  </div>
+</section>
+
+<!-- ============ 판별 카드 ============ -->
+<section id="judge" hidden>
+  <div class="panel">
+    <h2>판별 카드 6장 <span style="font-weight:400;color:var(--sub);font-size:16px">모두 수업용 가상 예시예요</span></h2>
+    <p class="hint">카드마다 판별 3단계(출처 → 다른 곳 → 근거·날짜)를 체크하고 진짜 · 가짜 · 모름을 고르세요. 6장을 다 판정하면 해설이 열려요.</p>
+  </div>
+  <div class="dlist">
+    <div class="dnav" id="dnav"></div>
+    <div class="panel" id="dbody" style="margin:0"></div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <button class="big green" id="revealBtn" disabled>해설 보기 (6장 모두 판정 후)</button>
+    <span id="revealMsg" style="color:var(--sub)"></span>
+  </div>
+</section>
+</main>
+<footer>AI 대청교 학교 특강 · 인터넷 없이 동작 · 기록은 이 노트북 안에만 저장돼요</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <h3>처음부터 다시 할까요?</h3>
+    <p style="color:var(--sub);margin:0 0 14px">이 노트북의 규칙, 시험 결과, 판별 기록이 모두 지워져요.</p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="ghost" id="mCancel">취소</button>
+      <button class="big" id="mOk" style="background:var(--red)">모두 지우기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY='aiCards.v1';
+var LABEL={manse:'만세',squat:'스쿼트',stand:'서 있기'};
+var J=['nose','ls','rs','le','re','lw','rw','lh','rh','lk','rk','la','ra'];
+var JNAME={nose:'코',ls:'어깨',rs:'어깨',le:'팔꿈치',re:'팔꿈치',lw:'손목',rw:'손목',lh:'엉덩이',rh:'엉덩이',lk:'무릎',rk:'무릎',la:'발목',ra:'발목'};
+var BONES=[['ls','rs'],['ls','le'],['le','lw'],['rs','re'],['re','rw'],['ls','lh'],['rs','rh'],['lh','rh'],['lh','lk'],['lk','la'],['rh','rk'],['rk','ra']];
+
+/* ---- 자세 만들기 ---- */
+function P(o){return o}
+var BASE={nose:[50,18],ls:[40,32],rs:[60,32],le:[37,48],re:[63,48],lw:[36,63],rw:[64,63],
+  lh:[44,63],rh:[56,63],lk:[44,83],rk:[56,83],la:[44,103],ra:[56,103]};
+function pose(over,shift){
+  var o={};J.forEach(function(k){o[k]=BASE[k].slice()});
+  for(var k in over){ if(over[k]===null) delete o[k]; else o[k]=over[k].slice(); }
+  if(shift){for(var k2 in o){o[k2][0]+=shift[0];o[k2][1]+=shift[1]}}
+  return o;
+}
+var TRAIN=[
+ {id:'A',y:'manse',p:pose({le:[37,17],re:[63,17],lw:[36,3],rw:[64,3]})},
+ {id:'B',y:'stand',p:pose({})},
+ {id:'C',y:'squat',p:pose({nose:[50,38],ls:[40,52],rs:[60,52],le:[36,66],re:[64,66],lw:[42,62],rw:[58,62],lh:[43,80],rh:[57,80],lk:[35,86],rk:[65,86],la:[42,104],ra:[58,104]})},
+ {id:'D',y:'manse',p:pose({le:[31,19],re:[69,19],lw:[24,6],rw:[76,6]},[0,1])},
+ {id:'E',y:'stand',p:pose({le:[30,46],re:[70,46],lw:[42,62],rw:[58,62]})},
+ {id:'F',y:'squat',p:pose({nose:[50,36],ls:[40,50],rs:[60,50],le:[38,64],re:[62,64],lw:[40,78],rw:[60,78],lh:[43,78],rh:[57,78],lk:[37,82],rk:[63,82],la:[43,104],ra:[57,104]})},
+ {id:'G',y:'squat',p:pose({nose:[50,42],ls:[40,56],rs:[60,56],le:[34,62],re:[66,62],lw:[38,58],rw:[62,58],lh:[42,84],rh:[58,84],lk:[33,88],rk:[67,88],la:[41,105],ra:[59,105]})},
+ {id:'H',y:'manse',p:pose({nose:[49,18],le:[38,16],re:[62,18],lw:[40,2],rw:[60,4],lk:[44,83],la:[43,103]},[1,0])},
+ {id:'I',y:'stand',p:pose({le:[38,47],re:[62,47],lw:[39,61],rw:[61,61],lk:[45,83],la:[47,103]})},
+ {id:'K',y:'manse',p:pose({le:[34,18],re:[66,18],lw:[30,4],rw:[70,4],lh:[44,63],rh:[56,63]},[-1,0])},
+ {id:'L',y:'squat',p:pose({nose:[50,34],ls:[40,48],rs:[60,48],le:[34,60],re:[66,60],lw:[38,56],rw:[62,56],lh:[43,76],rh:[57,76],lk:[37,84],rk:[63,84],la:[43,104],ra:[57,104]})},
+ {id:'M',y:'stand',p:pose({ls:[40,33],rs:[60,33],le:[35,49],re:[65,49],lw:[33,64],rw:[67,64],lk:[42,83],rk:[58,83],la:[40,103],ra:[60,103]})}
+];
+var TEST=[
+ {id:'T1',y:'stand',kind:'easy',p:pose({le:[36,48],re:[64,48],lw:[34,63],rw:[66,63]},[0,0]),
+  why:'정면 서 있기. 학습 카드와 비슷해서 대부분 맞혀요.'},
+ {id:'T2',y:'squat',kind:'side',p:{nose:[55,38],ls:[50,50],rs:[52,51],le:[60,58],re:[62,59],lw:[72,56],rw:[74,57],lh:[40,74],rh:[42,75],lk:[58,82],rk:[60,83],la:[50,104],ra:[52,105]},
+  why:'옆모습 스쿼트. 학습 카드는 모두 앞모습이라 점 위치가 낯설어요.'},
+ {id:'T3',y:'manse',kind:'half',p:pose({le:[31,26],re:[69,26],lw:[25,20],rw:[75,20]}),
+  why:'팔을 반만 든 만세. 손목이 코보다 조금 아래라 "손목이 코보다 위" 규칙에 걸리지 않아요.'},
+ {id:'T4',y:'squat',kind:'hidden',p:{nose:[50,38],ls:[40,52],rs:[60,52],le:[36,64],re:[64,64],lw:[42,60],rw:[58,60],lh:[43,80],rh:[57,80]},
+  why:'다리가 책상에 가려진 스쿼트. 무릎·발목 점이 없어서 "엉덩이가 무릎 가까이" 규칙을 쓸 수 없어요.'}
+];
+
+/* ---- 상태 ---- */
+var S={tab:'learn',level:'e',team:'',rule:'',started:false,picks:{},graded:false,reflect:'',
+  filter:'all',grid:false,angle:false,dcur:0,dans:{},revealed:false};
+function load(){try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t==='object'){for(var k in t)if(k in S)S[k]=t[k]}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+load();
+
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* ---- 뼈대 그리기 ---- */
+function angle(a,b,c){ // b가 꼭짓점
+  var v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]];
+  var d=(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(v1[0],v1[1])*Math.hypot(v2[0],v2[1]));
+  return Math.round(Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI);
+}
+function skel(p,opt){
+  opt=opt||{};
+  var s='<svg viewBox="-4 -6 108 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="뼈대 그림">';
+  if(opt.grid){
+    for(var g=0;g<=100;g+=10){
+      s+='<line x1="'+g+'" y1="-6" x2="'+g+'" y2="112" stroke="#e8edf6" stroke-width=".5"/>';
+      s+='<line x1="-4" y1="'+g+'" x2="104" y2="'+g+'" stroke="#e8edf6" stroke-width=".5"/>';
+    }
+    for(var g2=0;g2<=100;g2+=20){
+      s+='<text x="'+(g2+0.5)+'" y="-1.5" font-size="3.6" fill="#8a94a6">'+g2+'</text>';
+      s+='<text x="-3.6" y="'+(g2+1.3)+'" font-size="3.6" fill="#8a94a6">'+g2+'</text>';
+    }
+  }
+  if(opt.desk){
+    s+='<rect x="18" y="84" width="64" height="26" rx="2" fill="#c9a77a"/><rect x="18" y="84" width="64" height="4" fill="#b08a5c"/>';
+  }
+  BONES.forEach(function(b){
+    if(p[b[0]]&&p[b[1]]) s+='<line x1="'+p[b[0]][0]+'" y1="'+p[b[0]][1]+'" x2="'+p[b[1]][0]+'" y2="'+p[b[1]][1]+'" stroke="#2b3245" stroke-width="2.6" stroke-linecap="round"/>';
+  });
+  if(p.ls&&p.rs&&p.nose){
+    var mx=(p.ls[0]+p.rs[0])/2,my=(p.ls[1]+p.rs[1])/2;
+    s+='<line x1="'+mx+'" y1="'+my+'" x2="'+p.nose[0]+'" y2="'+(p.nose[1]+5)+'" stroke="#2b3245" stroke-width="2.6" stroke-linecap="round"/>';
+    s+='<circle cx="'+p.nose[0]+'" cy="'+p.nose[1]+'" r="6.5" fill="none" stroke="#2b3245" stroke-width="2.2"/>';
+  }
+  J.forEach(function(k){
+    if(!p[k])return;
+    var col=k==='nose'?'#e0473e':(/w$/.test(k)?'#d98a00':(/h$/.test(k)?'#7b4fd6':(/k$/.test(k)?'#1f9d63':'#2f6fde')));
+    s+='<circle cx="'+p[k][0]+'" cy="'+p[k][1]+'" r="2.3" fill="'+col+'"><title>'+JNAME[k]+' ('+Math.round(p[k][0])+', '+Math.round(p[k][1])+')</title></circle>';
+  });
+  if(opt.angle){
+    [['ls','le','lw'],['rs','re','rw'],['lh','lk','la'],['rh','rk','ra']].forEach(function(t){
+      if(p[t[0]]&&p[t[1]]&&p[t[2]]){
+        var a=angle(p[t[0]],p[t[1]],p[t[2]]);var x=p[t[1]][0],y=p[t[1]][1];
+        var dx=x<50?-11:3;
+        s+='<rect x="'+(x+dx-0.5)+'" y="'+(y-3.4)+'" width="9" height="4.6" rx="1" fill="#fff" opacity=".85"/>';
+        s+='<text x="'+(x+dx)+'" y="'+(y)+'" font-size="3.8" font-weight="700" fill="#1f2430">'+a+'°</text>';
+      }
+    });
+  }
+  return s+'</svg>';
+}
+
+/* ---- kNN ---- */
+function norm(p){
+  var c=p.lh&&p.rh?[(p.lh[0]+p.rh[0])/2,(p.lh[1]+p.rh[1])/2]:[50,63];
+  var o={};for(var k in p)o[k]=[p[k][0]-c[0],p[k][1]-c[1]];return o;
+}
+function knn(p){
+  var a=norm(p);
+  var d=TRAIN.map(function(t){
+    var b=norm(t.p),sum=0,n=0;
+    for(var k in a){if(b[k]){sum+=Math.pow(a[k][0]-b[k][0],2)+Math.pow(a[k][1]-b[k][1],2);n++}}
+    return {t:t,d:Math.sqrt(sum/Math.max(n,1))};
+  }).sort(function(x,y){return x.d-y.d}).slice(0,3);
+  var vote={};d.forEach(function(e){vote[e.t.y]=(vote[e.t.y]||0)+1});
+  var best=Object.keys(vote).sort(function(x,y){return vote[y]-vote[x]})[0];
+  return {near:d,best:best,vote:vote};
+}
+
+/* ---- 렌더: 사람 학습기 ---- */
+var nnHi=[];
+function renderLearn(){
+  $('mToggles').hidden=S.level!=='m';
+  $('tgGrid').checked=!!S.grid;$('tgAngle').checked=!!S.angle;
+  var showGrid=S.level==='m'&&S.grid,showAng=S.level==='m'&&S.angle;
+  $('ruleHint').textContent=S.level==='m'
+    ?'좌표로 써 보세요. 예: "손목 y < 코 y 이면 만세", "엉덩이 y와 무릎 y의 차이가 10보다 작으면 스쿼트" (y는 아래로 갈수록 커져요)'
+    :'예: "양쪽 손목 점이 코보다 위에 있으면 만세", "엉덩이 점이 무릎 가까이 내려오면 스쿼트"';
+  Array.prototype.forEach.call(document.querySelectorAll('#filter .chip'),function(b){b.classList.toggle('on',b.dataset.f===S.filter)});
+  $('trainGrid').innerHTML=TRAIN.map(function(t,i){
+    if(S.filter!=='all'&&t.y!==S.filter)return '';
+    return '<div class="pcard'+(nnHi.indexOf(t.id)>=0?' nn':'')+'"><span class="no">학습 '+(i+1)+'</span>'+skel(t.p,{grid:showGrid,angle:showAng})+'<span class="lbl '+t.y+'">'+LABEL[t.y]+'</span></div>';
+  }).join('');
+  if(document.activeElement!==$('rule'))$('rule').value=S.rule;
+  $('rule').disabled=S.started;
+  var ok=S.rule.trim().length>=4;
+  $('startTest').disabled=!ok||S.started;
+  $('startTest').hidden=S.started;
+  $('startMsg').textContent=S.started?'시험이 시작되어 규칙은 잠겼어요.':(ok?'준비되면 눌러 주세요. 누른 뒤에는 규칙을 바꿀 수 없어요.':'규칙을 적으면 버튼이 켜져요. 시험 카드는 그 전까지 볼 수 없어요.');
+  $('st1').className='step '+(S.started?'done':'on');
+  $('st2').className='step '+(S.graded?'done':(S.started?'on':''));
+  $('st3').className='step '+(S.graded?'on':'');
+  $('testPanel').hidden=!S.started;
+  if(S.started){
+    $('testGrid').innerHTML=TEST.map(function(t,i){
+      var pk=S.picks[t.id],cls='tcard',res='';
+      if(S.graded){var ok2=pk===t.y;cls+=ok2?' ok':' no';
+        res='<div class="res '+(ok2?'ok':'no')+'">'+(ok2?'○ 맞혔어요':'× 정답은 '+LABEL[t.y])+'</div><div class="why">'+esc(t.why)+'</div>';}
+      var kn='';
+      if(S.level==='m'){
+        kn='<div class="row" style="margin-top:8px"><button class="ghost" data-knn="'+t.id+'">가까운 이웃 3장 찾기</button></div><div class="knn" id="knn-'+t.id+'" hidden></div>';
+      }
+      return '<div class="'+cls+'"><h3>시험 '+(i+1)+'</h3>'+skel(t.p,{grid:showGrid,angle:showAng,desk:t.kind==='hidden'})+
+        '<div class="pick">'+['manse','squat','stand'].map(function(y){
+          return '<button class="'+y+(pk===y?' on':'')+'" data-pick="'+t.id+'" data-y="'+y+'"'+(S.graded?' disabled':'')+'>'+LABEL[y]+'</button>'}).join('')+'</div>'+res+kn+'</div>';
+    }).join('');
+    $('gradeBtn').disabled=S.graded||TEST.some(function(t){return !S.picks[t.id]});
+    $('gradeBtn').hidden=S.graded;
+  }
+  $('scorePanel').hidden=!S.graded;
+  if(S.graded){
+    var c=TEST.filter(function(t){return S.picks[t.id]===t.y}).length;
+    $('accNum').textContent=Math.round(c/TEST.length*100)+'%';
+    $('accFormula').innerHTML='정확도 = 맞힌 카드 '+c+'장 ÷ 시험 카드 '+TEST.length+'장 × 100'+(S.team?'<br><b>'+esc(S.team)+'</b> 모둠':'');
+    if(document.activeElement!==$('reflect'))$('reflect').value=S.reflect;
+  }
+}
+
+/* ---- 판별 카드 데이터 ---- */
+var POSTS=[
+ {id:1,y:'real',type:'notice',av:'학',avc:'#2f6fde',who:'우리 학교 알림장',sub:'공식 알림 앱 · 12월 15일 오전 9:02',
+  body:'[가정통신문] 겨울방학식 안내\n\n12월 30일(화) 3교시 후 방학식을 하고 12시 10분에 하교합니다.\n자세한 일정은 학교 누리집 공지사항에서 확인할 수 있습니다.',
+  foot:['담임 선생님 확인 완료','누리집에 같은 공지 있음'],
+  ans:['출처: 학교 공식 알림 앱','다른 곳: 학교 누리집에 같은 공지','근거·날짜: 날짜와 요일이 달력과 맞음'],
+  purpose:'정보 전달'},
+ {id:2,y:'fake',type:'chat',av:'단',avc:'#9aa3b5',who:'반 단톡방 (28명)',sub:'누군가 전달한 메시지',
+  body:'🚨긴급🚨 내일 전국 모든 학교 휴교 확정!!\n교육부 발표래 12월 32일까지 쉰다고 함\n무조건 공유!! 안 보면 후회함\n▶ 자세한 내용은 QR 찍어서 확인',
+  foot:['전달됨','QR 코드 첨부'],
+  ans:['출처: 누가 처음 썼는지 알 수 없음','다른 곳: 뉴스·교육청 누리집에 없음','근거·날짜: 12월 32일은 없는 날짜, "무조건 공유"로 재촉, 확인 안 된 QR'],
+  purpose:'장난 또는 클릭 유도'},
+ {id:3,y:'unk',type:'sns',av:'제',avc:'#1f9d63',who:'jeju_daily_pic',sub:'팔로워 312명 · 어제',
+  body:'한라산 정상에서 펭귄 발견?! 🐧❄️\n진짜 신기하다… 다들 가 봐!',
+  img:'penguin',
+  foot:['좋아요 2.1천','댓글 340'],
+  ans:['출처: 개인 계정, 원본 사진 정보 없음','다른 곳: 뉴스나 기관 발표 없음','근거·날짜: 그림자 방향과 표지판 글자가 어색함 → AI 사진일 수 있음'],
+  extra:'의심 신호는 "가짜다"의 증거가 아니라 "더 확인하라"는 신호예요. 확인할 수 없으면 모름이 정답이에요.',
+  purpose:'조회수'},
+ {id:4,y:'fake',type:'video',av:'G',avc:'#d6453d',who:'게임공식_이벤트팀',sub:'구독자 214명 · 2일 전',
+  body:'[이벤트] 구독만 하면 100만 원어치 아이템 무료 지급!!\n아래 링크에서 게임 아이디와 비밀번호를 입력하세요.\n오늘 밤 12시 마감!',
+  foot:['공식 채널 구독자 85만 명과 다름','링크: event-free-item.xyz'],
+  ans:['출처: 공식 채널과 이름이 비슷한 가짜 계정(구독자 수가 다름)','다른 곳: 게임 공식 채널에 같은 이벤트 없음','근거·날짜: 조건 없는 큰 보상, 비밀번호 요구, 급한 마감'],
+  purpose:'개인정보(계정) 빼앗기'},
+ {id:5,y:'real',type:'notice',av:'기',avc:'#0f6e8c',who:'제주도청 재난안전 알림',sub:'공식 계정 · 오늘 오전 7:30',
+  body:'[대설 예비특보] 오늘 밤부터 제주 산지에 많은 눈이 예상됩니다.\n한라산 등반은 통제될 수 있으니 출발 전 기상 정보를 확인하세요.',
+  foot:['날씨 누리집 특보와 같음','방송 뉴스 3곳 보도'],
+  ans:['출처: 공식 기관 계정','다른 곳: 날씨 누리집 특보, 여러 뉴스에서 같은 내용','근거·날짜: 오늘 날짜, 지역과 시간이 다른 자료와 같음'],
+  purpose:'정보 전달'},
+ {id:6,y:'unk',type:'sns',av:'민',avc:'#d98a00',who:'친구 민서',sub:'친구 공개 · 3시간 전',
+  body:'헐 우리 학교 앞 떡볶이집 다음 달에 문 닫는대 ㅠㅠ\n옆 반 애가 그러던데…',
+  foot:['좋아요 15','댓글 8'],
+  ans:['출처: "옆 반 애가 그러던데" → 들은 이야기','다른 곳: 가게 공지나 다른 확인 자료 없음','근거·날짜: 사실이라는 근거도, 거짓이라는 근거도 없음'],
+  extra:'근거가 부족하면 "모름"을 고르고, 확실해질 때까지 퍼뜨리지 않아요.',
+  purpose:'정보 공유(확인 안 됨)'}
+];
+var VLABEL={real:'진짜',fake:'가짜',unk:'모름'};
+var CKS=[['src','① 출처','누가 올렸나요? 믿을 만한 곳인가요?'],['other','② 다른 곳','다른 뉴스나 공식 누리집에도 있나요?'],['proof','③ 근거·날짜','날짜·장소가 맞나요? 합성 흔적은 없나요?']];
+
+function penguinSvg(){
+  return '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;background:#cfe3f5">'+
+  '<polygon points="0,180 90,70 150,110 210,40 320,140 320,180" fill="#eef3f8"/>'+
+  '<polygon points="210,40 240,80 225,78 205,95 190,70" fill="#fff"/>'+
+  '<ellipse cx="128" cy="150" rx="26" ry="6" fill="#9fb2c6" opacity=".7"/>'+ /* 그림자: 왼쪽 */
+  '<ellipse cx="150" cy="120" rx="18" ry="28" fill="#1f2430"/><ellipse cx="150" cy="126" rx="12" ry="20" fill="#fff"/>'+
+  '<circle cx="150" cy="92" r="12" fill="#1f2430"/><circle cx="146" cy="90" r="2" fill="#fff"/><circle cx="154" cy="90" r="2" fill="#fff"/>'+
+  '<polygon points="150,95 156,98 150,100" fill="#f2a400"/>'+
+  '<ellipse cx="142" cy="148" rx="7" ry="3" fill="#f2a400"/><ellipse cx="158" cy="148" rx="7" ry="3" fill="#f2a400"/>'+
+  '<circle cx="290" cy="28" r="14" fill="#ffe58a"/>'+ /* 해가 오른쪽 위 */
+  '<rect x="228" y="118" width="70" height="22" rx="3" fill="#7a5a3a"/><rect x="261" y="140" width="4" height="22" fill="#5c432b"/>'+
+  '<text x="233" y="133" font-size="10.5" fill="#fff" font-family="sans-serif">한ㄹ라ㅅ산</text>'+
+  '</svg>';
+}
+
+function postHtml(p){
+  var cls='post'+(p.type==='chat'?' chat':'');
+  var body=p.type==='chat'?'<div class="bubble">'+esc(p.body)+'</div>':esc(p.body);
+  return '<div class="'+cls+'"><div class="fake-ex">수업용 가상 예시 · 실제 기관·인물과 관계없음</div>'+
+    '<div class="ph"><div class="av" style="background:'+p.avc+'">'+esc(p.av)+'</div><div class="who">'+esc(p.who)+'<small>'+esc(p.sub)+'</small></div></div>'+
+    (p.img==='penguin'?penguinSvg():'')+
+    '<div class="pb">'+body+'</div>'+
+    '<div class="pf">'+p.foot.map(esc).join('<span>·</span>')+'</div></div>';
+}
+
+function renderJudge(){
+  $('dnav').innerHTML=POSTS.map(function(p,i){
+    var a=S.dans[p.id]||{},t='',tc='';
+    if(a.v){t=VLABEL[a.v];tc=a.v}
+    else t='미판정';
+    return '<button class="'+(S.dcur===i?'on':'')+'" data-d="'+i+'"><span>카드 '+(i+1)+'</span><span class="tag '+tc+'">'+t+'</span></button>';
+  }).join('');
+  var p=POSTS[S.dcur],a=S.dans[p.id]||{};
+  var lock=S.revealed;
+  var h=postHtml(p)+'<div class="checks">';
+  CKS.forEach(function(c){
+    h+='<div class="ck"><div class="q">'+c[1]+'<small>'+c[2]+'</small></div><div class="ox">'+
+      ['O','X','?'].map(function(v){return '<button data-ck="'+c[0]+'" data-v="'+v+'" class="'+(a[c[0]]===v?'on':'')+'"'+(lock?' disabled':'')+'>'+v+'</button>'}).join('')+'</div></div>';
+  });
+  if(S.level==='m'){
+    var opts=['','정보 전달','광고','조회수','장난','개인정보 빼앗기','잘 모르겠음'];
+    h+='<div class="ck"><div class="q">올린 사람은 왜 올렸을까?<small>목적을 알면 판단이 쉬워져요</small></div><select data-purpose="1"'+(lock?' disabled':'')+'>'+
+      opts.map(function(o){return '<option'+(a.purpose===o?' selected':'')+' value="'+esc(o)+'">'+(o||'고르기')+'</option>'}).join('')+'</select></div>';
+  }
+  h+='<div style="font-weight:800;margin-top:6px">판정</div><div class="verdict">'+
+    ['real','fake','unk'].map(function(v){return '<button class="'+v+(a.v===v?' on':'')+'" data-vd="'+v+'"'+(lock?' disabled':'')+'>'+VLABEL[v]+'</button>'}).join('')+'</div>';
+  h+='<div style="font-weight:800;margin-top:8px">근거 한 줄</div><input type="text" id="reason" placeholder="'+(S.level==='m'?'무엇이 있고 무엇이 없는지 구체적으로 (예: 출처가 없고 날짜가 틀림)':'예: 누가 올렸는지 모르고, 뉴스에 없어요')+'" value="'+esc(a.reason||'')+'"'+(lock?' disabled':'')+'>';
+  h+='</div>';
+  if(S.revealed){
+    var match=a.v===p.y;
+    h+='<div class="answer '+(match?'match':'diff')+'"><b>정답: '+VLABEL[p.y]+'</b> '+(a.v?(match?'· 우리 모둠도 '+VLABEL[a.v]+'!':'· 우리 모둠은 '+VLABEL[a.v]+' → 근거를 비교해 보세요'):'')+
+      '<ul>'+p.ans.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+      (S.level==='m'?'<div style="margin-top:6px">올린 목적: '+esc(p.purpose)+'</div>':'')+
+      (p.extra?'<div style="margin-top:6px">'+esc(p.extra)+'</div>':'')+'</div>';
+  }
+  h+='<div class="row" style="margin-top:14px">'+(S.dcur>0?'<button class="ghost" data-dmove="-1">← 이전 카드</button>':'')+(S.dcur<POSTS.length-1?'<button class="ghost" data-dmove="1">다음 카드 →</button>':'')+'</div>';
+  $('dbody').innerHTML=h;
+  var done=POSTS.filter(function(q){return (S.dans[q.id]||{}).v}).length;
+  $('revealBtn').disabled=S.revealed||done<POSTS.length;
+  $('revealBtn').hidden=S.revealed;
+  $('revealMsg').textContent=S.revealed?'해설을 보며 우리 모둠 판정과 비교해 보세요. 의견이 다르면 근거를 말해 봐요.':('판정 '+done+' / '+POSTS.length);
+}
+
+function render(){
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.classList.toggle('on',b.dataset.tab===S.tab)});
+  Array.prototype.forEach.call(document.querySelectorAll('#levelSeg button'),function(b){b.classList.toggle('on',b.dataset.level===S.level)});
+  $('learn').hidden=S.tab!=='learn';$('judge').hidden=S.tab!=='judge';
+  if(document.activeElement!==$('team'))$('team').value=S.team;
+  if(S.tab==='learn')renderLearn();else renderJudge();
+}
+
+/* ---- 이벤트 ---- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.tab){S.tab=t.dataset.tab;save();render();return}
+  if(t.dataset.level){S.level=t.dataset.level;nnHi=[];save();render();return}
+  if(t.dataset.f){S.filter=t.dataset.f;save();renderLearn();return}
+  if(t.id==='startTest'){if(S.rule.trim().length<4)return;S.started=true;save();renderLearn();
+    setTimeout(function(){$('testPanel').scrollIntoView({behavior:'smooth',block:'start'})},50);return}
+  if(t.dataset.pick&&!S.graded){S.picks[t.dataset.pick]=t.dataset.y;save();renderLearn();return}
+  if(t.id==='gradeBtn'){S.graded=true;save();renderLearn();setTimeout(function(){$('scorePanel').scrollIntoView({behavior:'smooth',block:'start'})},50);return}
+  if(t.dataset.knn){
+    var tc=TEST.filter(function(x){return x.id===t.dataset.knn})[0],r=knn(tc.p);
+    nnHi=r.near.map(function(e){return e.t.id});S.filter='all';renderLearn();
+    var box=$('knn-'+tc.id);box.hidden=false;
+    box.innerHTML='가장 가까운 학습 카드: '+r.near.map(function(e){return '학습 '+(TRAIN.indexOf(e.t)+1)+'('+LABEL[e.t.y]+')'}).join(', ')+
+      '<br>다수결 → <b>'+LABEL[r.best]+'</b> · 위 학습 카드에 보라색 테두리로 표시했어요';
+    return}
+  if(t.dataset.d!==undefined){S.dcur=+t.dataset.d;save();renderJudge();return}
+  if(t.dataset.dmove){S.dcur=Math.max(0,Math.min(POSTS.length-1,S.dcur+(+t.dataset.dmove)));save();renderJudge();return}
+  if(t.dataset.ck&&!S.revealed){var id=POSTS[S.dcur].id;S.dans[id]=S.dans[id]||{};S.dans[id][t.dataset.ck]=t.dataset.v;save();renderJudge();return}
+  if(t.dataset.vd&&!S.revealed){var id2=POSTS[S.dcur].id;S.dans[id2]=S.dans[id2]||{};S.dans[id2].v=t.dataset.vd;save();renderJudge();return}
+  if(t.id==='revealBtn'){S.revealed=true;save();renderJudge();return}
+  if(t.id==='resetBtn'){$('modal').hidden=false;return}
+  if(t.id==='mCancel'){$('modal').hidden=true;return}
+  if(t.id==='mOk'){var keep={level:S.level,tab:S.tab};
+    S={tab:keep.tab,level:keep.level,team:'',rule:'',started:false,picks:{},graded:false,reflect:'',filter:'all',grid:false,angle:false,dcur:0,dans:{},revealed:false};
+    nnHi=[];save();$('modal').hidden=true;render();window.scrollTo(0,0);return}
+});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.id==='rule'){S.rule=t.value;save();
+    var ok=S.rule.trim().length>=4;$('startTest').disabled=!ok||S.started;
+    $('startMsg').textContent=ok?'준비되면 눌러 주세요. 누른 뒤에는 규칙을 바꿀 수 없어요.':'규칙을 적으면 버튼이 켜져요. 시험 카드는 그 전까지 볼 수 없어요.';return}
+  if(t.id==='reflect'){S.reflect=t.value;save();return}
+  if(t.id==='team'){S.team=t.value;save();return}
+  if(t.id==='reason'){var id=POSTS[S.dcur].id;S.dans[id]=S.dans[id]||{};S.dans[id].reason=t.value;save();return}
+});
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.id==='tgGrid'){S.grid=t.checked;save();renderLearn();return}
+  if(t.id==='tgAngle'){S.angle=t.checked;save();renderLearn();return}
+  if(t.dataset&&t.dataset.purpose){var id=POSTS[S.dcur].id;S.dans[id]=S.dans[id]||{};S.dans[id].purpose=t.value;save();return}
+});
+render();
+})();
+</script>
+</body>
+</html>
