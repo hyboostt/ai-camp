@@ -408,11 +408,11 @@ var POSTS=[
   ans:['출처: 누가 처음 썼는지 알 수 없음','다른 곳: 뉴스·교육청 누리집에 없음','근거·날짜: 12월 32일은 없는 날짜, "무조건 공유"로 재촉, 확인 안 된 QR'],
   purpose:'장난 또는 클릭 유도'},
  {id:3,y:'unk',type:'sns',av:'제',avc:'#1f9d63',who:'jeju_daily_pic',sub:'팔로워 312명 · 어제',
-  body:'한라산 정상에서 펭귄 발견?! 🐧❄️\n진짜 신기하다… 다들 가 봐!',
-  img:'penguin',
+  body:'협재 앞바다에 돌고래 떼 등장!! 🐬🌊\n오늘 아침에 찍었어요. 지금 가면 볼 수 있을지도?',
+  img:'dolphin',
   foot:['좋아요 2.1천','댓글 340'],
-  ans:['출처: 개인 계정, 원본 사진 정보 없음','다른 곳: 뉴스나 기관 발표 없음','근거·날짜: 그림자 방향과 표지판 글자가 어색함 → AI 사진일 수 있음'],
-  extra:'의심 신호는 "가짜다"의 증거가 아니라 "더 확인하라"는 신호예요. 확인할 수 없으면 모름이 정답이에요.',
+  ans:['출처: 개인 계정, 원본 사진 정보 없음','다른 곳: 뉴스나 기관 발표 없음','근거·날짜: 제주 바다에는 실제로 남방큰돌고래가 살아서 있을 법한 일이지만, 등대 그림자가 해 쪽으로 생겼고, 꼬리가 두 개인 돌고래가 있고, 표지판 글자가 깨졌음 → AI 사진일 수도 있음'],
+  extra:'있을 법한 내용이어도 사진이 진짜인지는 확인이 필요해요. 의심 신호는 "가짜다"의 증거가 아니라 "더 확인하라"는 신호예요. 확인할 수 없으면 모름이 정답이에요.',
   purpose:'조회수'},
  {id:4,y:'fake',type:'video',av:'G',avc:'#d6453d',who:'게임공식_이벤트팀',sub:'구독자 214명 · 2일 전',
   body:'[이벤트] 구독만 하면 100만 원어치 아이템 무료 지급!!\n아래 링크에서 게임 아이디와 비밀번호를 입력하세요.\n오늘 밤 12시 마감!',
@@ -434,18 +434,18 @@ var POSTS=[
 var VLABEL={real:'진짜',fake:'가짜',unk:'모름'};
 var CKS=[['src','① 출처','누가 올렸나요? 믿을 만한 곳인가요?'],['other','② 다른 곳','다른 뉴스나 공식 누리집에도 있나요?'],['proof','③ 근거·날짜','날짜·장소가 맞나요? 합성 흔적은 없나요?']];
 
-function penguinSvg(){
-  return '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;background:#cfe3f5">'+
-  '<polygon points="0,180 90,70 150,110 210,40 320,140 320,180" fill="#eef3f8"/>'+
-  '<polygon points="210,40 240,80 225,78 205,95 190,70" fill="#fff"/>'+
-  '<ellipse cx="128" cy="150" rx="26" ry="6" fill="#9fb2c6" opacity=".7"/>'+ /* 그림자: 왼쪽 */
-  '<ellipse cx="150" cy="120" rx="18" ry="28" fill="#1f2430"/><ellipse cx="150" cy="126" rx="12" ry="20" fill="#fff"/>'+
-  '<circle cx="150" cy="92" r="12" fill="#1f2430"/><circle cx="146" cy="90" r="2" fill="#fff"/><circle cx="154" cy="90" r="2" fill="#fff"/>'+
-  '<polygon points="150,95 156,98 150,100" fill="#f2a400"/>'+
-  '<ellipse cx="142" cy="148" rx="7" ry="3" fill="#f2a400"/><ellipse cx="158" cy="148" rx="7" ry="3" fill="#f2a400"/>'+
-  '<circle cx="290" cy="28" r="14" fill="#ffe58a"/>'+ /* 해가 오른쪽 위 */
-  '<rect x="228" y="118" width="70" height="22" rx="3" fill="#7a5a3a"/><rect x="261" y="140" width="4" height="22" fill="#5c432b"/>'+
-  '<text x="233" y="133" font-size="10.5" fill="#fff" font-family="sans-serif">한ㄹ라ㅅ산</text>'+
+function dolphinSvg(){
+  return '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;background:#bfe0f2">'+
+  '<circle cx="40" cy="30" r="15" fill="#ffe58a"/>'+ /* 해가 왼쪽 위 */
+  '<rect x="0" y="92" width="320" height="88" fill="#2f86b8"/>'+
+  '<path d="M0 100 Q20 96 40 100 T80 100 T120 100 T160 100 T200 100 T240 100 T280 100 T320 100" stroke="#cfe9f7" stroke-width="2" fill="none"/>'+
+  '<polygon points="236,92 300,92 300,70 236,80" fill="#3d3a36"/>'+ /* 바위 */
+  '<rect x="262" y="34" width="14" height="40" fill="#fff"/><rect x="262" y="44" width="14" height="6" fill="#d6453d"/><rect x="259" y="28" width="20" height="7" fill="#d6453d"/>'+ /* 등대 */
+  '<polygon points="262,92 276,92 236,112 196,112" fill="#174d6e"/>'+ /* 그림자: 해 쪽(왼쪽)으로 */
+  '<g><path d="M62 118 C78 84 112 78 132 100 C116 92 92 96 76 120 Z" fill="#55697a"/><path d="M70 116 C86 98 108 94 124 100 C106 100 88 106 76 120 Z" fill="#cfd8df"/><path d="M92 88 l8 -14 l6 16 Z" fill="#55697a"/><circle cx="122" cy="96" r="2" fill="#111"/></g>'+
+  '<g><path d="M150 124 C168 88 204 82 226 106 C208 98 182 102 164 126 Z" fill="#55697a"/><path d="M158 122 C176 104 200 100 218 106 C198 106 178 112 164 126 Z" fill="#cfd8df"/><path d="M182 93 l8 -14 l6 16 Z" fill="#55697a"/><circle cx="216" cy="102" r="2" fill="#111"/><path d="M152 122 l-14 -10 l4 12 Z M152 124 l-16 4 l12 6 Z" fill="#55697a"/></g>'+ /* 꼬리가 두 개 */
+  '<rect x="18" y="122" width="78" height="22" rx="3" fill="#7a5a3a"/><rect x="54" y="144" width="4" height="20" fill="#5c432b"/>'+
+  '<text x="23" y="137" font-size="10.5" fill="#fff" font-family="sans-serif">협ㅈ재 해ㅎ변</text>'+
   '</svg>';
 }
 
@@ -454,7 +454,7 @@ function postHtml(p){
   var body=p.type==='chat'?'<div class="bubble">'+esc(p.body)+'</div>':esc(p.body);
   return '<div class="'+cls+'"><div class="fake-ex">수업용 가상 예시 · 실제 기관·인물과 관계없음</div>'+
     '<div class="ph"><div class="av" style="background:'+p.avc+'">'+esc(p.av)+'</div><div class="who">'+esc(p.who)+'<small>'+esc(p.sub)+'</small></div></div>'+
-    (p.img==='penguin'?penguinSvg():'')+
+    (p.img==='dolphin'?dolphinSvg():'')+
     '<div class="pb">'+body+'</div>'+
     '<div class="pf">'+p.foot.map(esc).join('<span>·</span>')+'</div></div>';
 }
