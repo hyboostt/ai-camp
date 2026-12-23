@@ -98,6 +98,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:22px;padding:22p
       <span class="status" id="status">카메라를 켜 주세요</span>
       <label class="switch"><input type="checkbox" id="showCam"> 내 모습 보기</label>
       <label class="switch"><input type="checkbox" id="showBones" checked> AI 뼈대 보기</label>
+      <label class="switch">AI 정확도 <select id="mq" style="font:16px 'Noto Sans KR',sans-serif;padding:4px 6px;border-radius:8px"><option value="lite">빠르게</option><option value="full" selected>정확하게</option><option value="heavy">아주 정확하게 (느림)</option></select></label>
       <span class="hint">스페이스바 = 시작 / 찰칵</span>
     </div>
   </section>
@@ -146,9 +147,10 @@ input[type=text]{width:100%;font-size:18px;padding:10px 12px;border-radius:12px;
       <div><span class="lab">무엇으로 그릴까요?</span><div class="chips" id="dPart"></div></div>
       <div><span class="lab">색깔</span><div class="chips" id="dColor"></div></div>
       <div><span class="lab">붓 굵기</span><input type="range" id="dSize" min="4" max="40" value="16" aria-label="붓 굵기"></div>
+      <label class="switch" style="font:18px Jua,sans-serif"><input type="checkbox" id="dGesture" checked> ✋ 손바닥 펴면 그리기 · ✊ 주먹 쥐면 멈추기</label>
       <button class="big" id="dToggle">그리기 시작</button>
       <div class="row"><button class="sub" id="dClear">다 지우기</button><button class="sub" id="dSave">그림 저장</button></div>
-      <div class="tip"><b>AI는 내 몸을 33개의 점으로 봐요.</b> 점과 점을 이은 선이 바로 AI가 찾은 "뼈대"예요. 손을 빠르게 움직이면 AI가 놓치는지 살펴보세요.</div>
+      <div class="tip"><b>AI는 내 몸을 33개의 점으로, 손은 손가락 마디까지 21개의 점으로 봐요.</b> "그리기 시작"을 누른 뒤 손바닥을 펴면 그려지고, 주먹을 쥐면 멈춰요. 주먹을 쥔 채로 손을 옮기면 다른 곳에서 이어 그릴 수 있어요. 손 그리기는 카메라에서 1~2m 거리가 잘 돼요.</div>
     </div>
 
     <div class="pane" data-pane="picto" hidden>
@@ -234,7 +236,9 @@ input[type=text]{width:100%;font-size:18px;padding:10px 12px;border-radius:12px;
     <h2 id="helpT">선생님 안내</h2>
     <h3>준비</h3>
     <ul>
-      <li>크롬 또는 엣지 브라우저에서 열어 주세요. 처음 켤 때 AI 모델(약 6MB)을 내려받기 때문에 <b>인터넷 연결</b>이 필요해요.</li>
+      <li>크롬 또는 엣지 브라우저에서 열어 주세요. 처음 켤 때 AI 모델(몸 약 9MB + 손 약 8MB)을 내려받기 때문에 <b>인터넷 연결</b>이 필요해요.</li>
+      <li>화면 아래 <b>AI 정확도</b>에서 모델을 고를 수 있어요. 기본은 "정확하게"이고, 노트북이 느리면 "빠르게"로 바꿔 주세요.</li>
+      <li>몸으로 그리기는 손바닥을 펴면 그려지고 주먹을 쥐면 멈춰요. 손 모양 인식은 카메라에서 1~2m 거리가 가장 잘 돼요.</li>
       <li>노트북 웹캠에서 2~3m 떨어지면 몸 전체가 잡혀요. 교실이 좁으면 상반신 동작 위주로 하세요.</li>
       <li>학생이 멀리 서 있을 때는 짝이 <b>스페이스바</b>를 눌러 시작하거나 찰칵할 수 있어요.</li>
     </ul>
@@ -262,12 +266,22 @@ input[type=text]{width:100%;font-size:18px;padding:10px 12px;border-radius:12px;
 {
 const $ = s => document.querySelector(s);
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-const MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
-const BONES = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32],[0,11],[0,12]];
-const JOINTS = [0,11,12,13,14,15,16,23,24,25,26,27,28,31,32];
+const MODELS = {
+  lite:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',
+  full:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task',
+  heavy:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task'};
+const HAND_MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+/* 33개 관절: 얼굴(0~10) · 팔(11~16) · 손(17~22) · 다리(23~28) · 발(29~32) */
+const BONES = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],
+  [15,17],[15,19],[15,21],[17,19],[16,18],[16,20],[16,22],[18,20],
+  [27,29],[29,31],[27,31],[28,30],[30,32],[28,32],
+  [0,1],[1,2],[2,3],[3,7],[0,4],[4,5],[5,6],[6,8],[9,10]];
+const JOINTS = [11,12,13,14,15,16,23,24,25,26,27,28];
+const MINOR = [0,1,2,3,4,5,6,7,8,9,10,17,18,19,20,21,22,29,30,31,32];
+const HBONES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
 const PALETTE = ['#ff5a36','#2b6bff','#ffc21a','#18b26b','#9b5cff','#ff4fa3','#1b1d2a'];
 const vid = $('#vid'), cv = $('#cv'), ctx = cv.getContext('2d'), ink = $('#ink'), ictx = ink.getContext('2d');
-let W = cv.width, H = cv.height, landmarker = null, running = false, lm = null, lastT = -1, mode = 'draw', ac = null;
+let W = cv.width, H = cv.height, landmarker = null, handLm = null, running = false, lm = null, hands = [], lastT = -1, mode = 'draw', ac = null, mp = null, fsr = null, quality = 'full';
 
 const toastEl = $('#toast'); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove('show'), 2400); }
@@ -283,7 +297,17 @@ function angleAt(l, a, b, c, w, h){
   const cos = (v1[0]*v2[0] + v1[1]*v2[1]) / (Math.hypot(...v1) * Math.hypot(...v2) || 1);
   return Math.round(Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI);
 }
-const ANG = [['오른 팔꿈치',12,14,16],['왼 팔꿈치',11,13,15],['오른 무릎',24,26,28],['왼 무릎',23,25,27]];
+const ANG = [['오른 팔꿈치',12,14,16],['왼 팔꿈치',11,13,15],['오른 어깨',14,12,24],['왼 어깨',13,11,23],['오른 엉덩이',12,24,26],['왼 엉덩이',11,23,25],['오른 무릎',24,26,28],['왼 무릎',23,25,27],['오른 발목',26,28,32],['왼 발목',25,27,31]];
+const ANG_CARD = ANG.filter(a => /팔꿈치|무릎|어깨/.test(a[0]));
+/* 떨림 줄이기: One Euro 필터 (천천히 움직이면 부드럽게, 빠르게 움직이면 바로 따라감) */
+function OneEuro(minCut = 1.4, beta = 6, dCut = 1){ let xp = null, dxp = 0, tp = 0;
+  const a = (c, dt) => { const r = 2 * Math.PI * c * dt; return r / (r + 1); };
+  return (x, t) => { if(xp === null || t - tp > 400){ xp = x; dxp = 0; tp = t; return x; }
+    const dt = Math.max(1, t - tp) / 1000; tp = t; const dx = (x - xp) / dt, ad = a(dCut, dt); dxp = ad * dx + (1 - ad) * dxp;
+    const al = a(minCut + beta * Math.abs(dxp), dt); xp = al * x + (1 - al) * xp; return xp; }; }
+const filt = [...Array(33)].map(() => [OneEuro(), OneEuro()]); const vEma = Array(33).fill(0);
+function smooth(raw, t){ return raw.map((p, i) => { const v = p.visibility ?? 1; vEma[i] = vEma[i] * .6 + v * .4;
+  return {x:filt[i][0](p.x, t), y:filt[i][1](p.y, t), z:p.z, visibility:vEma[i]}; }); }
 
 /* ---------- chips helper ---------- */
 function chips(el, items, onPick, sel = 0, swatch = false){
@@ -321,11 +345,10 @@ async function start(){
     return;
   }
   try{
-    const mp = await import(MP + '/vision_bundle.mjs');
-    const fs = await mp.FilesetResolver.forVisionTasks(MP + '/wasm');
-    const opts = d => ({baseOptions:{modelAssetPath:MODEL, delegate:d}, runningMode:'VIDEO', numPoses:1});
-    try{ landmarker = await mp.PoseLandmarker.createFromOptions(fs, opts('GPU')); }
-    catch(e){ landmarker = await mp.PoseLandmarker.createFromOptions(fs, opts('CPU')); }
+    mp = await import(MP + '/vision_bundle.mjs');
+    fsr = await mp.FilesetResolver.forVisionTasks(MP + '/wasm');
+    await loadPose(quality);
+    loadHands();
   }catch(e){
     btn.disabled = false;
     msg.textContent = 'AI 모델을 내려받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';
@@ -337,6 +360,24 @@ async function start(){
   $('#start').hidden = true; running = true; requestAnimationFrame(loop);
 }
 $('#startBtn').onclick = start;
+async function loadPose(q){
+  const opts = d => ({baseOptions:{modelAssetPath:MODELS[q], delegate:d}, runningMode:'VIDEO', numPoses:1,
+    minPoseDetectionConfidence:.6, minPosePresenceConfidence:.6, minTrackingConfidence:.6});
+  let L; try{ L = await mp.PoseLandmarker.createFromOptions(fsr, opts('GPU')); }catch(e){ L = await mp.PoseLandmarker.createFromOptions(fsr, opts('CPU')); }
+  const old = landmarker; landmarker = L; lastT = -1; if(old) try{ old.close(); }catch(e){}
+}
+async function loadHands(){
+  const opts = d => ({baseOptions:{modelAssetPath:HAND_MODEL, delegate:d}, runningMode:'VIDEO', numHands:2,
+    minHandDetectionConfidence:.5, minHandPresenceConfidence:.5, minTrackingConfidence:.5});
+  try{ try{ handLm = await mp.HandLandmarker.createFromOptions(fsr, opts('GPU')); }catch(e){ handLm = await mp.HandLandmarker.createFromOptions(fsr, opts('CPU')); } }
+  catch(e){ handLm = null; $('#dGesture').checked = false; toast('손 모양 인식을 불러오지 못했어요. "그리기 멈추기" 버튼으로 멈출 수 있어요.'); }
+}
+$('#mq').onchange = async e => {
+  quality = e.target.value; if(!running) return;
+  toast('AI 모델을 바꾸는 중이에요…');
+  try{ await loadPose(quality); toast({lite:'빠른 모델로 바꿨어요', full:'정확한 모델로 바꿨어요', heavy:'아주 정확한 모델로 바꿨어요 (조금 느려요)'}[quality]); }
+  catch(err){ toast('모델을 바꾸지 못했어요. 인터넷 연결을 확인해 주세요.'); }
+};
 const ready = () => { if(!running){ toast('먼저 "카메라 켜기"를 눌러 주세요'); return false; } return true; };
 
 function loop(){
@@ -344,7 +385,8 @@ function loop(){
   const t = performance.now();
   if(vid.readyState >= 2 && t > lastT){
     lastT = t;
-    try{ const r = landmarker.detectForVideo(vid, t); lm = (r.landmarks && r.landmarks[0]) || null; }catch(e){ lm = null; }
+    try{ const r = landmarker.detectForVideo(vid, t); lm = (r.landmarks && r.landmarks[0]) ? smooth(r.landmarks[0], t) : null; }catch(e){ lm = null; }
+    if(handLm && mode === 'draw'){ try{ const h = handLm.detectForVideo(vid, t); hands = h.landmarks || []; }catch(e){ hands = []; } } else hands = [];
   }
   render(); tick(t);
   requestAnimationFrame(loop);
@@ -366,8 +408,17 @@ function render(){
     ctx.lineCap = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,255,255,.85)';
     for(const [a, b] of BONES){ if(!vis(lm[a]) || !vis(lm[b])) continue; const A = px(lm[a]), B = px(lm[b]);
       ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke(); }
+    for(const i of MINOR){ if(!vis(lm[i])) continue; const P = px(lm[i]);
+      ctx.beginPath(); ctx.arc(P.x, P.y, 6, 0, 7); ctx.fillStyle = '#9fd3ff'; ctx.fill(); }
     for(const i of JOINTS){ if(!vis(lm[i])) continue; const P = px(lm[i]);
       ctx.beginPath(); ctx.arc(P.x, P.y, 11, 0, 7); ctx.fillStyle = '#ffc21a'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#ff5a36'; ctx.stroke(); }
+  }
+  if(hands.length && $('#showBones').checked){
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(159,211,255,.9)';
+    for(const h of hands){
+      for(const [a, b] of HBONES){ const A = px(h[a]), B = px(h[b]); ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke(); }
+      for(const p of h){ const P = px(p); ctx.beginPath(); ctx.arc(P.x, P.y, 4, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); }
+    }
   }
   let s, cls;
   if(!lm || !vis(lm[11]) || !vis(lm[12])){ s = '사람을 찾고 있어요'; cls = 'status'; }
@@ -396,7 +447,7 @@ let dPart = 0, dColor = 0, drawing = false, hue = 0; const prev = {};
 chips($('#dPart'), PARTS, i => dPart = i);
 chips($('#dColor'), [...colorItems, {c:'conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)', t:'무지개'}], i => dColor = i, 0, true);
 function toggleDraw(){
-  drawing = !drawing; for(const k in prev) delete prev[k];
+  drawing = !drawing; for(const k in prev) delete prev[k]; for(const k in prevDown) delete prevDown[k];
   const b = $('#dToggle'); b.textContent = drawing ? '그리기 멈추기' : '그리기 시작'; b.classList.toggle('stop', drawing);
 }
 $('#dToggle').onclick = () => { if(ready()) toggleDraw(); };
@@ -407,20 +458,43 @@ $('#dSave').onclick = () => {
   g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '32px Jua, sans-serif'; g.fillText('AI 몸으로 그리기', 30, H - 30);
   dl(c.toDataURL('image/png'), '몸으로그리기.png');
 };
+/* 손 모양: 손가락 끝이 마디보다 손목에서 멀면 '펴진 손가락' */
+const ar2 = () => W / H;
+function fingersOut(h){ const d = (p, q) => Math.hypot((p.x - q.x) * ar2(), p.y - q.y); let n = 0;
+  for(const [tip, pip] of [[8,6],[12,10],[16,14],[20,18]]) if(d(h[tip], h[0]) > d(h[pip], h[0]) * 1.15) n++; return n; }
+const hstate = {};   // 손목 번호(15/16) → {open, votes}
+function handFor(wi){ if(!lm || !hands.length) return null; const w = lm[wi]; let best = null, bd = .18;
+  for(const h of hands){ const dd = Math.hypot((h[0].x - w.x) * ar2(), h[0].y - w.y); if(dd < bd){ bd = dd; best = h; } } return best; }
+function handOpen(key, h){ const st = hstate[key] = hstate[key] || {open:false, n:0};
+  const f = fingersOut(h), want = f >= 3 ? true : f <= 1 ? false : st.open;
+  if(want !== st.open){ if(++st.n >= 3){ st.open = want; st.n = 0; } } else st.n = 0; return st.open; }
+const prevDown = {};
 function tickDraw(){
   if(!lm) return;
-  const ids = PARTS[dPart].i;
+  const ids = PARTS[dPart].i, gest = $('#dGesture').checked && handLm, handPart = ids.every(i => i === 15 || i === 16);
+  let anyFist = false, anyOpen = false;
+  if(gest && !handPart) for(const wi of [15, 16]){ const h = handFor(wi); if(h){ handOpen(wi, h) ? anyOpen = true : anyFist = true; } }
   for(const i of ids){
-    if(!vis(lm[i], .6)){ delete prev[i]; continue; }
-    const p = px(lm[i]), q = prev[i] ? {x:prev[i].x * .5 + p.x * .5, y:prev[i].y * .5 + p.y * .5} : p;
+    let p = null, pen = true, label = '';
+    if(gest && handPart){
+      const h = handFor(i);
+      if(h){ const c = h[9]; p = px(c); pen = handOpen(i, h); label = pen ? '✋ 그리는 중' : '✊ 멈춤'; }
+      else if(vis(lm[i], .6)){ p = px(lm[i]); pen = false; label = '손이 안 보여요'; }
+    }else if(vis(lm[i], .6)){ p = px(lm[i]); if(gest){ pen = !anyFist; label = anyFist ? '✊ 멈춤' : anyOpen ? '✋ 그리는 중' : ''; } }
+    if(!p){ delete prev[i]; prevDown[i] = false; continue; }
+    const q = prev[i] ? {x:prev[i].x * .5 + p.x * .5, y:prev[i].y * .5 + p.y * .5} : p;
     const col = dColor === PALETTE.length ? `hsl(${hue},95%,60%)` : PALETTE[dColor];
-    if(drawing && prev[i]){
+    const down = drawing && pen;
+    if(down && prevDown[i] && prev[i]){
       ictx.strokeStyle = col; ictx.lineWidth = +$('#dSize').value; ictx.lineCap = 'round';
       ictx.beginPath(); ictx.moveTo(prev[i].x, prev[i].y); ictx.lineTo(q.x, q.y); ictx.stroke();
     }
-    prev[i] = q; hue = (hue + 2) % 360;
-    ctx.beginPath(); ctx.arc(q.x, q.y, +$('#dSize').value / 2 + 10, 0, 7);
-    ctx.lineWidth = 5; ctx.strokeStyle = drawing ? col : 'rgba(255,255,255,.8)'; ctx.stroke();
+    prev[i] = q; prevDown[i] = down; if(down) hue = (hue + 2) % 360;
+    const r = +$('#dSize').value / 2 + 10;
+    ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 7);
+    ctx.lineWidth = 5; ctx.setLineDash(down ? [] : [8, 8]); ctx.strokeStyle = down ? col : 'rgba(255,255,255,.85)'; ctx.stroke(); ctx.setLineDash([]);
+    if(drawing && label){ ctx.font = '30px Jua, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+      ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 6; ctx.strokeText(label, q.x, q.y - r - 14); ctx.fillText(label, q.x, q.y - r - 14); ctx.textAlign = 'left'; }
   }
 }
 
@@ -486,7 +560,7 @@ function renderCard(c, cvs){
 function drawFigure(g, c, box, col){
   const l = c.pose, P = i => ({x:(1 - l[i].x) * c.vw, y:l[i].y * c.vh}), V = i => vis(l[i]);
   const legs = V(23) && V(24);
-  const use = [0,7,8,11,12,13,14,15,16].concat(legs ? [23,24,25,26,27,28,31,32] : []).filter(V);
+  const use = [0,7,8,11,12,13,14,15,16,19,20].concat(legs ? [23,24,25,26,27,28,29,30,31,32] : []).filter(V);
   const sw = Math.hypot(P(11).x - P(12).x, P(11).y - P(12).y) || 60;
   const head = V(7) && V(8) ? mid(P(7), P(8)) : P(0);
   const hr = Math.max(V(7) && V(8) ? Math.hypot(P(7).x - P(8).x, P(7).y - P(8).y) * .62 : 0, sw * .3);
@@ -507,12 +581,16 @@ function drawFigure(g, c, box, col){
     if(legs){ const h1 = Q(23), h2 = Q(24); g.lineWidth = lw * .9; g.beginPath(); g.moveTo(s1.x, s1.y); g.lineTo(s2.x, s2.y); g.lineTo(h2.x, h2.y); g.lineTo(h1.x, h1.y); g.closePath(); g.fill(); g.stroke(); }
     else{ const sm = mid(s1, s2); seg(11, 12, lw); g.lineWidth = lw * 1.6; g.beginPath(); g.moveTo(sm.x, sm.y); g.lineTo(sm.x, sm.y + sw * sc * 1.1); g.stroke(); }
     for(const [a, b] of [[11,13],[13,15],[12,14],[14,16]]) seg(a, b, lw);
-    if(legs) for(const [a, b] of [[23,25],[25,27],[24,26],[26,28],[27,31],[28,32]]) seg(a, b, lw * 1.1);
+    for(const [a, b] of [[15,19],[16,20]]) seg(a, b, lw * .75);
+    if(legs){ for(const [a, b] of [[23,25],[25,27],[24,26],[26,28]]) seg(a, b, lw * 1.1);
+      for(const [a, h, t] of [[27,29,31],[28,30,32]]){ if(!V(a) || !V(t)) continue; const A = Q(a), T = Q(t), Hh = V(h) ? Q(h) : A;
+        g.lineWidth = lw * .7; g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(Hh.x, Hh.y); g.lineTo(T.x, T.y); g.closePath(); g.fill(); g.stroke(); } }
     g.globalAlpha = 1;
   }
   if(c.style !== 0){
     g.strokeStyle = '#1b1d2a';
-    for(const [a, b] of BONES){ if(!legs && (a >= 23 || b >= 23)) continue; seg(a, b, 7); }
+    for(const [a, b] of BONES){ if(!legs && (a >= 23 || b >= 23)) continue; if(a < 11 && b < 11) continue; seg(a, b, 5); }
+    for(const i of [15,16,17,18,19,20,21,22,29,30,31,32]){ if(!V(i) || (!legs && i >= 23)) continue; const p = Q(i); g.beginPath(); g.arc(p.x, p.y, 7, 0, 7); g.fillStyle = '#1b1d2a'; g.fill(); }
     for(const i of JOINTS){ if(!V(i) || (!legs && i >= 23)) continue; const p = Q(i);
       g.beginPath(); g.arc(p.x, p.y, 13, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 4; g.strokeStyle = '#fff'; g.stroke(); g.strokeStyle = '#1b1d2a'; }
   }
@@ -528,7 +606,7 @@ function drawFigure(g, c, box, col){
   if(c.angle){
     g.font = '30px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     const cxm = (Q(11).x + Q(12).x) / 2;
-    for(const [, a, b, cc] of ANG){ if(!legs && b >= 25) continue; const v = angleAt(l, a, b, cc, c.vw, c.vh); if(v == null) continue;
+    for(const [, a, b, cc] of ANG_CARD){ if(!legs && b >= 23) continue; const v = angleAt(l, a, b, cc, c.vw, c.vh); if(v == null) continue;
       const p = Q(b), side = p.x < cxm ? -1 : 1, tx = p.x + side * (lw / 2 + 62), ty = p.y;
       g.fillStyle = '#1b1d2a'; g.beginPath(); g.roundRect ? g.roundRect(tx - 48, ty - 24, 96, 48, 24) : g.rect(tx - 48, ty - 24, 96, 48); g.fill();
       g.fillStyle = '#ffc21a'; g.fillText(v + '°', tx, ty + 2); }
@@ -582,7 +660,7 @@ $('#posterDl').onclick = () => {
 };
 
 /* ---------- 3. game ---------- */
-const FIDX = [0,11,12,13,14,15,16,23,24,25,26,27,28];
+const FIDX = [0,11,12,13,14,15,16,19,20,23,24,25,26,27,28,31,32];
 const CCOL = ['#7a8099','#ff5a36','#2b6bff','#ffc21a'];
 const classes = ['가만히 서기','만세','T자 팔 벌리기','스쿼트'].map((n, i) => ({n, col:CCOL[i], s:[]}));
 let collecting = -1, collectEnd = 0, lastSample = 0, probs = null;
@@ -592,7 +670,9 @@ function feat(l){
   if(vis(l[23]) || vis(l[24])){ cx = hp.x; cy = hp.y; s = Math.hypot((sh.x - hp.x) * ar, sh.y - hp.y); }
   else{ cx = sh.x; cy = sh.y; s = Math.hypot((l[11].x - l[12].x) * ar, l[11].y - l[12].y) * 1.4; }
   if(!(s > 1e-3)) return null;
-  const f = []; for(const i of FIDX) f.push((l[i].x - cx) * ar / s, (l[i].y - cy) / s); return f;
+  const f = []; for(const i of FIDX) f.push((l[i].x - cx) * ar / s, (l[i].y - cy) / s);
+  for(const [, a, b, c] of ANG){ const v = angleAt(l, a, b, c, W, H); f.push(v == null ? 1 : v / 90); }
+  return f;
 }
 function predict(f){
   const all = [];
