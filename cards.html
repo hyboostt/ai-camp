@@ -123,6 +123,21 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:20px}
 .modal{position:fixed;inset:0;background:rgba(20,24,32,.45);display:grid;place-items:center;z-index:20}
 .modal .box{background:#fff;border-radius:18px;padding:22px 24px;max-width:420px;width:92%}
 .modal .box h3{margin:0 0 8px}
+
+.learn2{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;align-items:start}
+.learn2 .cam{position:sticky;top:12px;margin-bottom:0}
+@media(max-width:900px){.learn2{grid-template-columns:1fr}.learn2 .cam{position:static}}
+.camstage{position:relative;background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:108/118}
+.camsvg svg{width:100%;height:100%;display:block}
+.camover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;background:rgba(255,255,255,.92)}
+.camover p{margin:0;color:var(--sub);font-size:14px}
+.camread{margin-top:10px;display:grid;gap:6px;font-size:15px}
+.camread .r{display:flex;justify-content:space-between;gap:8px;background:#fbfaf7;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.camread .r b{font-variant-numeric:tabular-nums}
+.camread .yes{color:var(--green)} .camread .no2{color:var(--red)}
+.mine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.mine .pcard{padding:4px}.mine .pcard .no{font-size:12px;top:4px;left:6px}
+.camcount{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;color:var(--blue);pointer-events:none}
 </style>
 </head>
 <body>
@@ -145,9 +160,20 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:20px}
 <main>
 <!-- ============ 사람 학습기 ============ -->
 <section id="learn">
+ <div class="learn2">
+ <aside class="panel cam" id="camPanel">
+  <h2>내 몸으로 실험하기</h2>
+  <p class="hint">카메라 앞에서 직접 만세 · 스쿼트 · 서 있기를 해 보고, 점이 어떻게 움직이는지 살펴보세요. 규칙 찾기에 도움이 돼요.</p>
+  <div class="camstage"><video id="camVid" playsinline muted hidden></video><div id="camSvg" class="camsvg"></div>
+    <div class="camover" id="camOver"><button class="big" id="camBtn">관절 인식 카메라 켜기</button><p id="camMsg">인터넷이 필요해요. 영상은 저장되지 않고 점만 보여요.</p></div></div>
+  <div class="camread" id="camRead"></div>
+  <div class="row" style="margin-top:10px"><button class="ghost" id="camShot" disabled>3초 뒤 내 자세 찍기</button><button class="ghost" id="camClear" disabled>찍은 자세 지우기</button></div>
+  <div class="mine" id="mine"></div>
+ </aside>
+ <div class="learnMain">
   <div class="steps">
     <div class="step" id="st1"><b>1단계 · 학습하기</b>학습 카드 12장으로 규칙 찾기</div>
-    <div class="step" id="st2"><b>2단계 · 시험하기</b>처음 보는 카드 4장 판정</div>
+    <div class="step" id="st2"><b>2단계 · 시험하기</b>처음 보는 카드 10장 판정</div>
     <div class="step" id="st3"><b>3단계 · 돌아보기</b>정확도와 헷갈린 카드</div>
   </div>
 
@@ -178,8 +204,8 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:20px}
   </div>
 
   <div class="panel" id="testPanel" hidden>
-    <h2>시험 카드 4장 <span style="font-weight:400;color:var(--sub);font-size:16px">= 테스트 데이터 (처음 보는 카드)</span></h2>
-    <p class="hint">우리 규칙으로만 판정하세요. 4장을 모두 고르면 채점할 수 있어요.</p>
+    <h2>시험 카드 10장 <span style="font-weight:400;color:var(--sub);font-size:16px">= 테스트 데이터 (처음 보는 카드)</span></h2>
+    <p class="hint">우리 규칙으로만 판정하세요. 10장을 모두 고르면 채점할 수 있어요.</p>
     <div class="tests" id="testGrid"></div>
     <div class="row" style="margin-top:14px">
       <button class="big green" id="gradeBtn" disabled>채점하기</button>
@@ -194,8 +220,10 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:20px}
     </div>
     <p style="margin:12px 0 6px;font-weight:700">가장 헷갈린 카드는 무엇이었나요? 왜 그랬을까요?</p>
     <textarea id="reflect" rows="2" placeholder="예: 옆모습 카드는 학습 카드에 없어서 규칙이 맞지 않았다."></textarea>
-    <div class="note" style="margin-top:12px" id="takeaway">학습 카드는 데이터, 우리 규칙은 모델, 시험 카드는 테스트예요. 학습에 없던 모양(옆모습, 팔 반만 든 자세, 가려진 관절)은 AI도 헷갈려요. 더 다양한 데이터를 넣으면 정확도가 올라가요.</div>
+    <div class="note" style="margin-top:12px" id="takeaway">학습 카드는 데이터, 우리 규칙은 모델, 시험 카드는 테스트예요. 학습에 없던 모양(옆모습, 팔 반만 든 자세, 한 손만 든 자세, 기울어진 몸, 멀리서 작게 찍힌 몸, 가려진 관절)은 AI도 헷갈려요. 더 다양한 데이터를 넣으면 정확도가 올라가요.</div>
   </div>
+ </div>
+ </div>
 </section>
 
 <!-- ============ 판별 카드 ============ -->
@@ -214,7 +242,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:20px}
   </div>
 </section>
 </main>
-<footer>AI 대청교 학교 특강 · 인터넷 없이 동작 · 기록은 이 노트북 안에만 저장돼요</footer>
+<footer>AI 대청교 학교 특강 · 카드 활동은 인터넷 없이 동작(관절 인식 카메라만 인터넷 필요) · 기록은 이 노트북 안에만 저장돼요</footer>
 
 <div class="modal" id="modal" hidden>
   <div class="box">
@@ -265,10 +293,22 @@ var TEST=[
   why:'정면 서 있기. 학습 카드와 비슷해서 대부분 맞혀요.'},
  {id:'T2',y:'squat',kind:'side',p:{nose:[55,38],ls:[50,50],rs:[52,51],le:[60,58],re:[62,59],lw:[72,56],rw:[74,57],lh:[40,74],rh:[42,75],lk:[58,82],rk:[60,83],la:[50,104],ra:[52,105]},
   why:'옆모습 스쿼트. 학습 카드는 모두 앞모습이라 점 위치가 낯설어요.'},
+ {id:'T5',y:'manse',kind:'easy',p:pose({le:[35,17],re:[65,17],lw:[33,3],rw:[67,3]}),
+  why:'정면 만세. 학습 카드와 비슷해서 대부분 맞혀요.'},
  {id:'T3',y:'manse',kind:'half',p:pose({le:[31,26],re:[69,26],lw:[25,20],rw:[75,20]}),
   why:'팔을 반만 든 만세. 손목이 코보다 조금 아래라 "손목이 코보다 위" 규칙에 걸리지 않아요.'},
+ {id:'T6',y:'squat',kind:'easy',p:pose({nose:[50,40],ls:[40,54],rs:[60,54],le:[35,66],re:[65,66],lw:[41,62],rw:[59,62],lh:[43,82],rh:[57,82],lk:[34,87],rk:[66,87],la:[42,104],ra:[58,104]}),
+  why:'정면 스쿼트. 엉덩이가 무릎 가까이 내려와서 쉽게 맞혀요.'},
+ {id:'T7',y:'stand',kind:'wave',p:pose({re:[66,20],rw:[70,6]}),
+  why:'한 손만 든 서 있기(손 흔들기). "손목이 코보다 위"를 한쪽만 보면 만세로 잘못 판정해요. 양쪽 손목을 모두 봐야 해요.'},
  {id:'T4',y:'squat',kind:'hidden',p:{nose:[50,38],ls:[40,52],rs:[60,52],le:[36,64],re:[64,64],lw:[42,60],rw:[58,60],lh:[43,80],rh:[57,80]},
-  why:'다리가 책상에 가려진 스쿼트. 무릎·발목 점이 없어서 "엉덩이가 무릎 가까이" 규칙을 쓸 수 없어요.'}
+  why:'다리가 책상에 가려진 스쿼트. 무릎·발목 점이 없어서 "엉덩이가 무릎 가까이" 규칙을 쓸 수 없어요.'},
+ {id:'T8',y:'manse',kind:'lean',p:{nose:[60.9,19.3],ls:[47.8,30.5],rs:[67.2,35.3],le:[48.5,15.2],re:[73.7,21.5],lw:[50.9,1.4],rw:[78.1,8.2],lh:[44.2,61.5],rh:[55.8,64.5],lk:[39.3,81.0],rk:[51.0,83.9],la:[34.5,100.4],ra:[46.1,103.3]},
+  why:'몸을 옆으로 기울인 만세. 점들이 비스듬해서 위치 규칙이 흔들리지만, 손목은 여전히 코보다 위에 있어요.'},
+ {id:'T9',y:'squat',kind:'halfsq',p:pose({nose:[50,28],ls:[40,42],rs:[60,42],le:[37,57],re:[63,57],lw:[38,70],rw:[62,70],lh:[44,72],rh:[56,72],lk:[41,85],rk:[59,85]}),
+  why:'반쯤 앉은 스쿼트. 엉덩이가 무릎까지 내려오지 않아 "엉덩이와 무릎이 가까우면" 규칙의 경계에 걸려요. 무릎 각도를 보면 구별할 수 있어요.'},
+ {id:'T10',y:'stand',kind:'small',p:{nose:[72.0,50.2],ls:[66.5,58.0],rs:[77.5,58.0],le:[64.8,66.8],re:[79.2,66.8],lw:[64.3,75.0],rw:[79.7,75.0],lh:[68.7,75.0],rh:[75.3,75.0],lk:[68.7,86.0],rk:[75.3,86.0],la:[68.7,97.0],ra:[75.3,97.0]},
+  why:'멀리 서서 작게, 한쪽에 찍힌 서 있기. 점의 위치(숫자)만으로 규칙을 만들었다면 틀려요. 점과 점 사이의 관계를 봐야 해요.'}
 ];
 
 /* ---- 상태 ---- */
@@ -393,6 +433,7 @@ function renderLearn(){
     $('accFormula').innerHTML='정확도 = 맞힌 카드 '+c+'장 ÷ 시험 카드 '+TEST.length+'장 × 100'+(S.team?'<br><b>'+esc(S.team)+'</b> 모둠':'');
     if(document.activeElement!==$('reflect'))$('reflect').value=S.reflect;
   }
+  if(window.__camRefresh)window.__camRefresh();
 }
 
 /* ---- 판별 카드 데이터 ---- */
@@ -548,6 +589,73 @@ document.addEventListener('change',function(e){
   if(t.id==='tgAngle'){S.angle=t.checked;save();renderLearn();return}
   if(t.dataset&&t.dataset.purpose){var id=POSTS[S.dcur].id;S.dans[id]=S.dans[id]||{};S.dans[id].purpose=t.value;save();return}
 });
+/* ---- 관절 인식 카메라 (왼쪽 패널) ---- */
+(function(){
+  var MPV='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  var MODEL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task';
+  var MAP={nose:0,ls:11,rs:12,le:13,re:14,lw:15,rw:16,lh:23,rh:24,lk:25,rk:26,la:27,ra:28};
+  var vid=$('camVid'),lmk=null,live=null,lastDraw=0,lastT=-1,mine=[];
+  try{mine=JSON.parse(localStorage.getItem('aiCards.mine')||'[]')||[]}catch(e){mine=[]}
+  function saveMine(){try{localStorage.setItem('aiCards.mine',JSON.stringify(mine))}catch(e){}}
+  function toCard(l,vw,vh){
+    var v=function(i){return l[i]&&(l[i].visibility==null||l[i].visibility>.5)};
+    var P=function(i){return [(1-l[i].x)*vw,l[i].y*vh]};
+    if(!v(11)||!v(12))return null;
+    var sm=[(P(11)[0]+P(12)[0])/2,(P(11)[1]+P(12)[1])/2],c,k;
+    if(v(23)&&v(24)){var hm=[(P(23)[0]+P(24)[0])/2,(P(23)[1]+P(24)[1])/2];var d=Math.hypot(sm[0]-hm[0],sm[1]-hm[1]);if(d<1)return null;k=31/d;c=[hm[0],hm[1],50,63];}
+    else{var w=Math.hypot(P(11)[0]-P(12)[0],P(11)[1]-P(12)[1]);if(w<1)return null;k=20/w;c=[sm[0],sm[1],50,32];}
+    var o={};for(var key in MAP){var i=MAP[key];if(!v(i))continue;var p=P(i);o[key]=[c[2]+(p[0]-c[0])*k,c[3]+(p[1]-c[1])*k];}
+    return o;
+  }
+  function yn(b){return b==null?'<b>–</b>':(b?'<b class="yes">예</b>':'<b class="no2">아니오</b>')}
+  function read(p){
+    if(!p)return '<div class="r">몸 전체가 보이게 카메라에서 2~3m 떨어져 서 주세요.</div>';
+    var r=function(n){return p[n]?Math.round(p[n][1]):null}, row=function(a,b){return '<div class="r"><span>'+a+'</span>'+b+'</div>'};
+    var wr=p.lw&&p.rw&&p.nose?(p.lw[1]<p.nose[1]&&p.rw[1]<p.nose[1]):null;
+    var hk=p.lh&&p.lk?Math.round(Math.abs(p.lk[1]-p.lh[1])):null;
+    if(S.level!=='m') return row('양쪽 손목이 코보다 위에 있나요?',yn(wr))+row('엉덩이와 무릎의 높이 차이',hk==null?'<b>–</b>':'<b>'+(hk<12?'작아요 ('+hk+')':'커요 ('+hk+')')+'</b>')+row('어깨보다 팔꿈치가 높나요?',yn(p.le&&p.ls?p.le[1]<p.ls[1]:null));
+    var ang=function(a,b,c){return p[a]&&p[b]&&p[c]?angle(p[a],p[b],p[c])+'°':'–'};
+    return row('코 y / 손목 y (왼, 오른)','<b>'+r('nose')+' / '+r('lw')+', '+r('rw')+'</b>')+row('엉덩이 y / 무릎 y','<b>'+r('lh')+' / '+r('lk')+'</b>')+row('팔꿈치 각도 (왼, 오른)','<b>'+ang('ls','le','lw')+', '+ang('rs','re','rw')+'</b>')+row('무릎 각도 (왼, 오른)','<b>'+ang('lh','lk','la')+', '+ang('rh','rk','ra')+'</b>');
+  }
+  function paint(){
+    var m=S.level==='m';
+    $('camSvg').innerHTML=live?skel(live,{grid:m&&S.grid,angle:m&&S.angle}):skel({},{grid:m&&S.grid});
+    $('camRead').innerHTML=read(live);
+  }
+  function renderMine(){
+    var m=S.level==='m';
+    $('mine').innerHTML=mine.map(function(p,i){return '<div class="pcard"><span class="no">내 자세 '+(i+1)+'</span>'+skel(p,{grid:m&&S.grid,angle:m&&S.angle})+'</div>'}).join('');
+    $('camClear').disabled=!mine.length;
+  }
+  function loop(){
+    if(!lmk)return;
+    var t=performance.now();
+    if(vid.readyState>=2&&t>lastT){lastT=t;try{var r=lmk.detectForVideo(vid,t);live=r.landmarks&&r.landmarks[0]?toCard(r.landmarks[0],vid.videoWidth||640,vid.videoHeight||480):null}catch(e){live=null}}
+    if(t-lastDraw>66){lastDraw=t;paint()}
+    requestAnimationFrame(loop);
+  }
+  $('camBtn').onclick=async function(){
+    var b=this,msg=$('camMsg');b.disabled=true;msg.textContent='카메라와 AI 모델을 준비하는 중이에요…';
+    try{var st=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false});vid.srcObject=st;await vid.play();}
+    catch(e){b.disabled=false;msg.textContent='카메라를 켤 수 없어요. 주소창의 카메라 아이콘에서 "허용"을 눌러 주세요.';return}
+    try{
+      var mp=await import(MPV+'/vision_bundle.mjs'),fs=await mp.FilesetResolver.forVisionTasks(MPV+'/wasm');
+      var opt=function(d){return {baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.6,minPosePresenceConfidence:.6,minTrackingConfidence:.6}};
+      try{lmk=await mp.PoseLandmarker.createFromOptions(fs,opt('GPU'))}catch(e){lmk=await mp.PoseLandmarker.createFromOptions(fs,opt('CPU'))}
+    }catch(e){b.disabled=false;msg.textContent='AI 모델을 내려받지 못했어요. 인터넷 연결을 확인해 주세요. (카드 활동은 카메라 없이도 할 수 있어요)';return}
+    $('camOver').hidden=true;$('camShot').disabled=false;requestAnimationFrame(loop);
+  };
+  $('camShot').onclick=function(){
+    var b=this;if(b.disabled)return;b.disabled=true;var n=3,stage=document.querySelector('.camstage'),el=document.createElement('div');el.className='camcount';stage.appendChild(el);
+    (function step(){if(n===0){el.remove();b.disabled=false;if(!live){alert2('몸이 잘 안 보였어요. 다시 찍어 볼까요?');return}
+      mine.push(JSON.parse(JSON.stringify(live)));if(mine.length>6)mine.shift();saveMine();renderMine();return}
+      el.textContent=n;n--;setTimeout(step,1000)})();
+  };
+  $('camClear').onclick=function(){mine=[];saveMine();renderMine()};
+  function alert2(t){$('camRead').innerHTML='<div class="r">'+t+'</div>'}
+  window.__camRefresh=function(){paint();renderMine()};
+  paint();renderMine();
+})();
 render();
 })();
 </script>
