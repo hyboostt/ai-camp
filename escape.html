@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 방탈출 대작전</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 운동회 같은 탐험 게임 — 크고 분명한 버튼, 짧은 문장
    IDEA: AI 연구소의 잠긴 문 5개와 열쇠 조각
@@ -83,11 +83,13 @@ textarea{min-height:84px;resize:vertical}
 </style>
 </head>
 <body>
+<div class="deco" aria-hidden="true"><svg class="dcrow" viewBox="0 0 120 110"><rect x="0" y="92" width="120" height="8" rx="3" fill="#3a2416"/><g fill="#0d0a09" transform="translate(16 4)"><path d="M40 70 C20 72 8 62 4 50 C18 56 28 54 36 48 C34 36 44 26 56 26 C64 26 70 30 72 36 L84 38 L72 42 C72 54 66 64 58 70 L66 90 L60 90 L54 72 L48 72 L50 90 L44 90 Z"/><path d="M36 50 C26 60 12 64 0 64 C12 58 22 50 30 44 Z" opacity=".9"/><circle cx="62" cy="34" r="2.4" fill="#e3b04b"/></g></svg><svg class="dhat" viewBox="0 0 120 110"><ellipse cx="60" cy="70" rx="56" ry="12" fill="#1a110b"/><path d="M28 70 L34 26 Q60 12 86 26 L92 70 Z" fill="#20150e"/><rect x="30" y="54" width="60" height="9" fill="#6b2a1e"/><circle cx="92" cy="92" r="14" fill="none" stroke="#c99a3b" stroke-width="5"/><line x1="102" y1="102" x2="116" y2="108" stroke="#c99a3b" stroke-width="6" stroke-linecap="round"/></svg><svg class="dcandle" viewBox="0 0 90 170"><defs><radialGradient id="dg"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient></defs><circle cx="45" cy="50" r="44" fill="url(#dg)"/><ellipse cx="45" cy="162" rx="40" ry="7" fill="#6b4a2a"/><rect x="32" y="62" width="26" height="98" rx="3" fill="#efe2c2"/><path d="M36 62 q4 10 2 22" stroke="#d8c8a0" stroke-width="3" fill="none"/><g class="dflame"><path d="M45 60 q-12 -18 0 -40 q12 22 0 40z" fill="#ffb02e"/><path d="M45 58 q-6 -10 0 -22 q6 12 0 22z" fill="#fff3b0"/></g></svg></div>
 <header>
   <div class="brand">
-    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="4" fill="#FF5A36"/><rect x="12" y="8" width="20" height="28" rx="2" fill="#171A2B"/><circle cx="27" cy="22" r="2.6" fill="#FFC21A"/></svg>
-    <h1>AI 방탈출 대작전</h1>
+    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="22" cy="20" rx="20" ry="5" fill="#0b0705"/><path d="M10 20 L13 6 Q22 1 31 6 L34 20 Z" fill="#120b07"/><rect x="11" y="15" width="22" height="4" fill="#8E2B22"/><circle cx="32" cy="33" r="8" fill="none" stroke="#E3B04B" stroke-width="3.5"/><line x1="38" y1="39" x2="45" y2="46" stroke="#E3B04B" stroke-width="4" stroke-linecap="round"/></svg>
+    <h1>AI 방탈출 대작전<small>디지털 탐정 사무소</small></h1>
   </div>
+
   <nav aria-label="메뉴">
     <button class="tab on" data-view="escape">방탈출</button>
     <button class="tab" data-view="make">우리 팀 문제 만들기</button>
@@ -204,6 +206,61 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="toast" id="toast" role="status"></div>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 
+<style>
+/* ===== 테마: 디지털 탐정 사무소 (벽돌 · 촛불 · 탐정 · 까마귀) ===== */
+:root{color-scheme:light;--bg:#E9D9B4;--card:#F4E7C6;--ink:#2A1C12;--mute:#6B5640;--line:#C9AE7C;--coral:#8E2B22;--coral-d:#5A1812;--blue:#2F5D50;--blue-d:#1B3A31;--sun:#E3B04B;--navy:#1E130D;--ok:#2E7D4F;--bad:#A3261B}
+body{background:#24150e url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2260%22%3E%3Crect%20width%3D%22120%22%20height%3D%2260%22%20fill%3D%22%232e1a12%22/%3E%3Cg%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2256%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%236b3626%22/%3E%3Crect%20x%3D%2262%22%20y%3D%222%22%20width%3D%2256%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%235e2f21%22/%3E%3Crect%20x%3D%22-28%22%20y%3D%2232%22%20width%3D%2256%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%2363321f%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2232%22%20width%3D%2256%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%23734029%22/%3E%3Crect%20x%3D%2292%22%20y%3D%2232%22%20width%3D%2256%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%2363321f%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23000%22%20opacity%3D%22.12%22%3E%3Crect%20x%3D%222%22%20y%3D%2224%22%20width%3D%2256%22%20height%3D%224%22/%3E%3Crect%20x%3D%2262%22%20y%3D%2224%22%20width%3D%2256%22%20height%3D%224%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2254%22%20width%3D%2256%22%20height%3D%224%22/%3E%3C/g%3E%3C/svg%3E");background-size:120px 60px;color:var(--ink)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,190,90,.16),transparent 60%),radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.7) 100%)}
+header,main,.toast,.modal{position:relative;z-index:1}
+.toast{position:fixed;z-index:30}.modal{position:fixed;z-index:20}
+h1,h2,h3,.j{font-family:"Nanum Myeongjo",Jua,serif;font-weight:800;letter-spacing:-.5px}
+header{background:linear-gradient(#2c1b11,#1a100a);border-bottom:4px solid #8a6a3a;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.brand h1{color:#F2DDA4;text-shadow:0 2px 0 #000}
+.brand small{display:block;font:14px "Noto Sans KR",sans-serif;color:#C8A86B;letter-spacing:2px}
+.tab{font-family:Jua,sans-serif;background:rgba(242,221,164,.1);color:#F2DDA4;border:1px solid rgba(242,221,164,.25)}
+.tab.on{background:linear-gradient(#f0cf7a,#c99a3b);color:#2a1c12;border-color:#f0cf7a}
+.ghost{color:#C8A86B;border-color:#5a3d24}
+.panel,.qcard,.mbox{background:linear-gradient(rgba(255,255,255,.18),rgba(0,0,0,.04)),repeating-linear-gradient(0deg,transparent 0 31px,rgba(140,100,50,.07) 31px 32px),var(--card);border:1px solid #b8955c;box-shadow:0 14px 36px rgba(0,0,0,.55),inset 0 0 40px rgba(150,100,40,.18);border-radius:10px}
+.hero{background:linear-gradient(to bottom,rgba(18,11,7,0) 0,rgba(18,11,7,0) 170px,rgba(18,11,7,.97) 250px),url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20400%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22glow%22%20cx%3D%22.5%22%20cy%3D%22.5%22%20r%3D%22.5%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffcf6b%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffcf6b%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%231a110c%22/%3E%3Crect%20x%3D%22330%22%20y%3D%2240%22%20width%3D%22190%22%20height%3D%22230%22%20fill%3D%22%230f1a2b%22%20stroke%3D%22%233a2618%22%20stroke-width%3D%2212%22/%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22100%22%20r%3D%2234%22%20fill%3D%22%23e8dcae%22/%3E%3Ccircle%20cx%3D%22458%22%20cy%3D%2292%22%20r%3D%226%22%20fill%3D%22%23d4c690%22/%3E%3Crect%20x%3D%22336%22%20y%3D%2260%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%2276%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%2292%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%22108%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%22124%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%22140%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%22156%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%22172%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%22188%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%22204%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%22220%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%22236%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%22336%22%20y%3D%22252%22%20width%3D%22178%22%20height%3D%225%22%20fill%3D%22%231d2a3d%22%20opacity%3D%22.9%22/%3E%3Cline%20x1%3D%22425%22%20y1%3D%2240%22%20x2%3D%22425%22%20y2%3D%22270%22%20stroke%3D%22%233a2618%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22318%22%20y%3D%22268%22%20width%3D%22214%22%20height%3D%2212%22%20fill%3D%22%234a3020%22/%3E%3Cg%20transform%3D%22translate%28470%20196%29%20scale%28.8%29%22%3E%3Cg%20fill%3D%22%230d0a09%22%3E%3Cpath%20d%3D%22M40%2070%20C20%2072%208%2062%204%2050%20C18%2056%2028%2054%2036%2048%20C34%2036%2044%2026%2056%2026%20C64%2026%2070%2030%2072%2036%20L84%2038%20L72%2042%20C72%2054%2066%2064%2058%2070%20L66%2090%20L60%2090%20L54%2072%20L48%2072%20L50%2090%20L44%2090%20Z%22/%3E%3Cpath%20d%3D%22M36%2050%20C26%2060%2012%2064%200%2064%20C12%2058%2022%2050%2030%2044%20Z%22%20opacity%3D%22.9%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2234%22%20r%3D%222.4%22%20fill%3D%22%23e3b04b%22/%3E%3C/g%3E%3C/g%3E%3Cg%20fill%3D%22%230b0807%22%3E%3Cellipse%20cx%3D%22270%22%20cy%3D%22150%22%20rx%3D%2246%22%20ry%3D%229%22/%3E%3Cpath%20d%3D%22M244%20150%20L250%20110%20Q270%20100%20290%20110%20L296%20150%20Z%22/%3E%3Crect%20x%3D%22246%22%20y%3D%22138%22%20width%3D%2248%22%20height%3D%227%22%20fill%3D%22%233a2618%22/%3E%3Cpath%20d%3D%22M236%20168%20Q270%20154%20304%20168%20L328%20400%20L212%20400%20Z%22/%3E%3Cpath%20d%3D%22M250%20162%20L270%20210%20L290%20162%20Z%22%20fill%3D%22%231a110c%22/%3E%3C/g%3E%3Crect%20x%3D%2240%22%20y%3D%22300%22%20width%3D%22560%22%20height%3D%22100%22%20fill%3D%22%233b2416%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22296%22%20width%3D%22560%22%20height%3D%228%22%20fill%3D%22%235a3a24%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22230%22%20r%3D%2290%22%20fill%3D%22url%28%23glow%29%22/%3E%3Crect%20x%3D%22110%22%20y%3D%22236%22%20width%3D%2220%22%20height%3D%2262%22%20rx%3D%223%22%20fill%3D%22%23efe2c2%22/%3E%3Cpath%20d%3D%22M120%20236%20q-9-14%200-30%20q9%2016%200%2030z%22%20fill%3D%22%23ffb02e%22%3E%3Canimate%20attributeName%3D%22d%22%20dur%3D%221.4s%22%20repeatCount%3D%22indefinite%22%20values%3D%22M120%20236%20q-9-14%200-30%20q9%2016%200%2030z%3BM120%20236%20q-11-12%201-28%20q7%2014%20-1%2028z%3BM120%20236%20q-9-14%200-30%20q9%2016%200%2030z%22/%3E%3C/path%3E%3Crect%20x%3D%22160%22%20y%3D%22276%22%20width%3D%2270%22%20height%3D%2222%22%20fill%3D%22%236b4a2a%22/%3E%3Crect%20x%3D%22170%22%20y%3D%22262%22%20width%3D%2254%22%20height%3D%2216%22%20fill%3D%22%238a6a3a%22/%3E%3Cg%20fill%3D%22%232a1a10%22%3E%3Crect%20x%3D%220%22%20y%3D%2240%22%20width%3D%2230%22%20height%3D%22260%22/%3E%3C/g%3E%3C/svg%3E"),#120b07;background-size:100% 100%,100% 260px;background-repeat:no-repeat;background-position:top,top;padding-top:236px!important;border:1px solid #6b4a2a;border-radius:10px;box-shadow:0 14px 36px rgba(0,0,0,.6);min-height:460px}
+.hero h2{color:#F2DDA4;text-shadow:0 2px 6px #000}
+.hero p{color:#E2CFA4}
+.door{background:linear-gradient(90deg,#4a2c18,#6b4226 50%,#4a2c18);border:3px solid #2a170d;color:#F2DDA4;border-radius:40px 40px 4px 4px;box-shadow:inset 0 0 0 6px rgba(0,0,0,.18)}
+.door::after{background:#E3B04B;box-shadow:0 0 8px #E3B04B}
+.rule{background:rgba(242,221,164,.08);border:1px solid rgba(242,221,164,.15)}
+.rule b{color:#E3B04B}
+.setopt{background:#FBF2DA;border-color:var(--line)}.setopt.on{border-color:var(--blue);background:#E3EDE5}
+.resume{background:#F7E3B0}
+input[type=text],select,textarea{background:#FFF9EA;border-color:var(--line)}
+.big{background:linear-gradient(#a8372b,#7d241b);box-shadow:0 5px 0 var(--coral-d),0 8px 18px rgba(0,0,0,.35);color:#FFF1D0;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.big.alt{background:linear-gradient(#3b7262,#244a3f);box-shadow:0 5px 0 var(--blue-d),0 8px 18px rgba(0,0,0,.35)}
+.sub{background:#FBF2DA;border-color:var(--line)}
+.hud{background:linear-gradient(#3a2416,#22150d);border:2px solid #8a6a3a;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5);color:#F2DDA4}
+.hints{color:#E2CFA4}
+.bulb{width:14px;height:24px;border-radius:3px;background:#efe2c2;position:relative;margin:0 4px 0 2px;align-self:flex-end}
+.bulb::before{content:"";position:absolute;left:50%;top:-12px;width:10px;height:14px;margin-left:-5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3b0,#ffb02e 60%,#e0641c);box-shadow:0 0 12px 4px rgba(255,176,46,.6);animation:flick 1.3s ease-in-out infinite alternate}
+.bulb.used{background:#6b5a48}.bulb.used::before{background:#3a2c20;box-shadow:none;animation:none;height:6px;top:-6px}
+@keyframes flick{0%{transform:scale(1) rotate(-2deg)}50%{transform:scale(.92,1.08) rotate(2deg)}100%{transform:scale(1.05,.95) rotate(-1deg)}}
+.mdoor{background:linear-gradient(90deg,#4a2c18,#6b4226 50%,#4a2c18);border:3px solid #2a170d;border-radius:30px 30px 6px 6px;color:#F2DDA4}
+.mdoor.lock{opacity:.75}.mdoor .n{color:#C8A86B}.mdoor .t{color:#F2DDA4}
+.mdoor .k{background:rgba(0,0,0,.35);color:#7a5c3c;border:2px solid #2a170d}
+.mdoor.done .k{background:radial-gradient(#ffe9a8,#E3B04B);color:#2a1c12;box-shadow:0 0 14px rgba(227,176,75,.8)}
+.mdoor.now{border-color:#E3B04B;box-shadow:0 0 0 3px rgba(227,176,75,.35),0 0 20px rgba(227,176,75,.35)}
+.pill{background:#E9D3A0}.pill.c{background:var(--coral);color:#FFF1D0}
+.opt{background:#FFF9EA;border-color:var(--line)}.opt .no{background:#E9D3A0}
+.opt.on{border-color:var(--blue);background:#E3EDE5}.opt.on .no{background:var(--blue);color:#fff}
+.ftile{background:#FFF9EA;border-color:var(--line)}.ftile.fill{background:#F7E3B0;border-color:#E3B04B}
+.toast{background:#1E130D;color:#F2DDA4;border:1px solid #8a6a3a}.toast:not(.show){opacity:0}
+.result .time{color:#5A1812}
+.wq,.aic,.gchip{background:#FFF9EA;border-color:var(--line)}
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0}
+.deco svg{position:absolute}
+.dcrow{right:18px;top:96px;width:110px}
+.dcandle{left:14px;bottom:10px;width:90px}
+.dhat{left:18px;top:110px;width:96px;opacity:.85}
+.dflame{transform-origin:50% 100%;animation:flick 1.2s ease-in-out infinite alternate}
+@media(max-width:1440px){.deco{display:none}}
+@media(prefers-reduced-motion:reduce){.bulb::before,.dflame{animation:none}}
+</style>
 <script>
 {
 /* ================= 문제 데이터 ================= */
