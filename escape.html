@@ -574,8 +574,8 @@ function renderHome(){
     </section>
     <section class="panel" aria-label="시작하기">
       ${resume ? `<div class="resume"><p class="j" style="font-size:22px;margin:0 0 8px">"${esc(g.team)}" 모둠의 탈출이 진행 중이에요</p><div class="row"><button class="big alt" id="resumeBtn">이어서 하기</button><button class="sub" id="newBtn">처음부터 다시</button></div></div>` : ''}
-      <label class="lab" for="clsIn">우리 반</label>
-      <input type="text" id="clsIn" maxlength="8" placeholder="예: 1-3" value="${esc(store.cls || '')}" style="margin-bottom:14px">
+      <label class="lab" for="clsIn">반 코드 <span class="mini">(선생님이 알려 준 코드 · 같은 코드끼리 기록판을 함께 써요)</span></label>
+      <input type="text" id="clsIn" maxlength="8" placeholder="예: 1-3" value="${esc(store.cls || '')}" style="margin-bottom:14px" autocomplete="off">
       <label class="lab" for="teamIn">우리 모둠 이름</label>
       <input type="text" id="teamIn" maxlength="14" placeholder="예: 3모둠 번개탐정" value="${esc(resume ? '' : (g && g.team) || '')}">
       <p class="lab" style="margin-top:20px">문제 세트</p>
@@ -591,12 +591,13 @@ function renderHome(){
   let set = pick;
   $('#setPick').onclick = e => { const b = e.target.closest('.setopt'); if(!b) return; set = b.dataset.set; document.querySelectorAll('.setopt').forEach(x => x.classList.toggle('on', x === b)); };
   $('#startBtn').onclick = () => {
-    const team = $('#teamIn').value.trim(); store.cls = $('#clsIn').value.trim(); save();
+    const team = $('#teamIn').value.trim(); store.cls = clsNorm($('#clsIn').value); save();
+    if(boardUrl() && !store.cls){ toast('반 코드를 먼저 써 주세요'); $('#clsIn').focus(); return; }
     if(!team){ toast('모둠 이름을 먼저 써 주세요'); $('#teamIn').focus(); return; }
     if(resume && !confirmedNew){ askNew(() => start(team, set)); return; }
     start(team, set);
   };
-  if($('#boardBtn')) $('#boardBtn').onclick = () => { store.cls = $('#clsIn').value.trim(); save(); renderBoardPage(); };
+  if($('#boardBtn')) $('#boardBtn').onclick = () => { store.cls = clsNorm($('#clsIn').value); save(); renderBoardPage(); };
   let confirmedNew = false;
   if(resume){
     $('#resumeBtn').onclick = () => { ui = {sel:[], order:[], fb:'', fbCls:''}; renderPlay(); };
@@ -773,7 +774,7 @@ function renderResult(){
     : '<p class="mini">틀린 문제 없이 한 번에 모두 맞혔어요!</p>';
   app.innerHTML = `<section class="panel result">
     <p class="j" style="color:var(--coral-d);font-size:24px;margin:0">AI 연구소 탈출 성공!</p>
-    <h2 style="font-size:clamp(34px,4vw,48px);margin-top:8px">${g.cls ? esc(g.cls) + '반 · ' : ''}${esc(g.team)} · 디지털 탐정 인증</h2>
+    <h2 style="font-size:clamp(34px,4vw,48px);margin-top:8px">${g.cls ? '[' + esc(g.cls) + '] ' : ''}${esc(g.team)} · 디지털 탐정 인증</h2>
     <p class="time">${fmt(total)}</p>
     <p>걸린 시간 ${fmt(raw)} + 힌트 ${g.hintsUsed}번 (${fmt(pen)}) · 틀린 횟수 ${wrongTotal}번 ${total > store.settings.limit * 60 ? '· 제한 시간을 넘었지만 끝까지 해냈어요!' : ''}</p>
     <table><tr><th>방</th><th class="r">걸린 시간</th><th class="r">틀린 횟수</th></tr>
@@ -781,7 +782,7 @@ function renderResult(){
     </table>
     <h3 style="font-size:24px;margin-top:22px;text-align:left">틀렸던 문제 다시 보기</h3>
     <div class="wlist">${wrongHtml}</div>
-    ${boardUrl() ? `<h3 style="font-size:24px;margin-top:22px;text-align:left">우리 반 기록판</h3><p class="mini" id="sendMsg" style="text-align:left"></p><div id="board"></div>` : ''}
+    ${boardUrl() ? `<h3 style="font-size:24px;margin-top:22px;text-align:left">우리 반 기록판${g.cls ? ' · 반 코드 ' + esc(g.cls) : ''}</h3><p class="mini" id="sendMsg" style="text-align:left"></p><div id="board"></div>` : ''}
     <p class="mini" style="margin-top:14px">2일차 활동지 5번에 기록하고 조용히 손을 들어 멘토 선생님을 불러 주세요.</p>
     <div class="row" style="justify-content:center;margin-top:18px"><button class="big alt" id="againBtn">처음 화면으로</button></div>
   </section>`;
@@ -814,23 +815,25 @@ function boardHtml(list, me){
   list.sort((a, b) => (+a.total || 0) - (+b.total || 0));
   return `<table class="btab"><tr><th>순위</th><th>모둠</th><th class="r">기록</th><th class="r">힌트</th><th class="r">틀림</th></tr>${list.map((r, i) =>
     `<tr${String(r.team) === me ? ' class="me"' : ''}><td>${i + 1}</td><td>${esc(String(r.team || ''))}${r.set === 'm' ? ' <span class="mini">(중등)</span>' : ''}</td><td class="r">${fmt(+r.total || 0)}</td><td class="r">${+r.hints || 0}번</td><td class="r">${+r.wrong || 0}번</td></tr>`).join('')}</table>
-    <p class="mini">기록 = 걸린 시간 + 힌트 추가 시간 · 오늘 올라온 기록만 보여요 · 10초마다 새로고침</p>`;
+    <p class="mini">기록 = 걸린 시간 + 힌트 추가 시간 · 같은 반 코드의 오늘 기록만 보여요 · 15초마다 새로고침</p>`;
 }
 function loadBoard(cls, me){
   clearInterval(boardTimer);
   const go = async () => { const el = $('#board'); if(!el){ clearInterval(boardTimer); return; }
     try{ el.innerHTML = boardHtml(await fetchBoard(cls), me); }catch(e){ el.innerHTML = '<p class="mini">기록판을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'; } };
-  go(); boardTimer = setInterval(go, 10000);
+  const until = Date.now() + 20 * 60 * 1000;
+  go(); boardTimer = setInterval(() => { if(Date.now() > until && !$('#bCls')){ clearInterval(boardTimer); return; } setTimeout(go, Math.random() * 4000); }, 15000);
 }
 function renderBoardPage(){
   const cls = store.cls || '';
-  app.innerHTML = `<section class="panel result"><h2 style="font-size:clamp(32px,4vw,46px)">${cls ? esc(cls) + '반 ' : ''}방탈출 기록판</h2>
-    <div class="row" style="justify-content:center;margin:12px 0"><input type="text" id="bCls" maxlength="8" value="${esc(cls)}" placeholder="반 (예: 1-3)" style="max-width:200px"><button class="sub" id="bGo">이 반 보기</button></div>
+  app.innerHTML = `<section class="panel result"><h2 style="font-size:clamp(32px,4vw,46px)">${cls ? '[' + esc(cls) + '] ' : ''}방탈출 기록판</h2>
+    <div class="row" style="justify-content:center;margin:12px 0"><input type="text" id="bCls" maxlength="8" value="${esc(cls)}" placeholder="반 코드 (예: 1-3)" style="max-width:200px"><button class="sub" id="bGo">이 반 보기</button></div>
     <div id="board"></div><div class="row" style="justify-content:center;margin-top:18px"><button class="big alt" id="bBack">처음 화면으로</button></div></section>`;
-  $('#bGo').onclick = () => { store.cls = $('#bCls').value.trim(); save(); renderBoardPage(); };
+  $('#bGo').onclick = () => { store.cls = clsNorm($('#bCls').value); save(); renderBoardPage(); };
   $('#bBack').onclick = () => { clearInterval(boardTimer); renderHome(); };
-  loadBoard(cls, '');
+  if(cls) loadBoard(cls, ''); else $('#board').innerHTML = '<p class="mini">반 코드를 쓰고 "이 반 보기"를 눌러 주세요.</p>';
 }
+function clsNorm(v){ return String(v || '').replace(/\s+/g, '').replace(/반$/, '').slice(0, 8); }
 
 /* ================= 우리 팀 문제 만들기 ================= */
 let draft = null, editIdx = -1;
