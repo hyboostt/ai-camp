@@ -851,11 +851,18 @@ let boardTimer = 0;
 function boardUrl(){ try{ const q = new URLSearchParams(location.search).get('board'); if(q && /^https:\/\/script\.google(usercontent)?\.com\//.test(q)) return q; }catch(e){}
   return store.settings.board || BOARD_URL; }
 async function sendRecord(d){
+  if(/^[\d\-./]+$/.test(d.cls || '')) d = Object.assign({}, d, {cls: d.cls + '반'}); // 시트가 1-4를 날짜로 바꾸지 않게
   try{ await fetch(boardUrl(), {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(d)}); return true; }catch(e){ return false; }
 }
 async function fetchBoard(cls){
-  const r = await fetch(boardUrl() + (boardUrl().includes('?') ? '&' : '?') + 'cls=' + encodeURIComponent(cls) + '&_=' + Date.now());
-  const j = await r.json(); return Array.isArray(j) ? j : [];
+  const r = await fetch(boardUrl() + (boardUrl().includes('?') ? '&' : '?') + '_=' + Date.now());
+  const j = await r.json(); const want = clsNorm(cls);
+  return Array.isArray(j) ? j.filter(x => clsKey(x.cls) === want) : [];
+}
+function clsKey(v){ // 시트가 날짜로 바꿔 저장한 반 코드(1-4 → 1월 4일)도 되살림
+  const s = String(v == null ? '' : v);
+  if(/^\d{4}-\d{2}-\d{2}T/.test(s)){ const d = new Date(s); return (d.getMonth() + 1) + '-' + d.getDate(); }
+  return clsNorm(s);
 }
 function boardHtml(list, me){
   if(!list.length) return '<p class="mini">아직 올라온 기록이 없어요.</p>';
