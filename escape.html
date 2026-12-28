@@ -92,6 +92,7 @@ textarea{min-height:84px;resize:vertical}
 
   <nav aria-label="메뉴">
     <button class="tab on" data-view="escape">방탈출</button>
+    <button class="tab inv" data-view="sim">방탈출 - AI 침공</button>
     <button class="tab" data-view="make">우리 팀 문제 만들기</button>
     <button class="tab" data-view="swap">교환 풀이</button>
   </nav>
@@ -268,6 +269,38 @@ input[type=text],select,textarea{background:#FFF9EA;border-color:var(--line)}
 .qtab tr th:first-child{background:#F1E3C0}
 .post .pb{white-space:pre-wrap}
 .pill.lv{background:#3A2416;color:#E3B04B;border-color:#3A2416}
+.mbox.wide{width:min(820px,100%)}
+.simroom{padding:clamp(12px,2vw,22px)}
+.simwrap{border:6px solid #3a2416;border-radius:12px;overflow:hidden;background:#120a07;box-shadow:0 0 0 2px #8a6a3a,0 12px 28px rgba(0,0,0,.45)}
+#simSvg{display:block;width:100%;height:auto;max-height:74vh;touch-action:manipulation;user-select:none}
+.hs{cursor:pointer;outline:none}.hs:hover,.hs:focus-visible{filter:brightness(1.22)}.hs:focus-visible{filter:drop-shadow(0 0 5px #FFE9A8)}
+@keyframes simblink{50%{opacity:.25}}.blink{animation:simblink 1.6s infinite}
+.glowm{filter:drop-shadow(0 0 6px #B8FFB0)}
+.simbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.simbar .big{font-size:20px;min-height:50px;padding:8px 18px;border-radius:12px;margin-left:auto}
+.simitem{font:19px Jua,sans-serif;background:#FBF2DA;border:2px solid var(--line);border-radius:12px;padding:8px 14px;min-height:48px}
+.simitem.on{border-color:var(--coral);box-shadow:0 0 0 3px rgba(142,43,34,.3);background:#FFE3B0}
+@keyframes simpop{40%{transform:scale(1.12)}}.pop{animation:simpop .4s}
+.simuse{margin:10px 0 0;font-weight:700;color:var(--coral)}
+.simcrow{margin:12px 0 0;background:#2A1C12;color:#F7E6BE;border-radius:12px;padding:10px 16px}.simcrow b{color:var(--sun);margin-right:8px}
+.simnews{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.simnp{position:relative;background:#FBF6E6;border:1px solid #b9a67e;padding:14px 14px 40px;box-shadow:2px 4px 8px rgba(0,0,0,.2)}
+.simnp b{font-size:19px;line-height:1.35;display:block}.simnp p{margin:6px 0 0;font-size:17px}.simnp .d{color:var(--coral);font-weight:700}
+.simnp .st{position:absolute;right:10px;bottom:6px;width:38px;height:38px;border:3px solid #A3261B;border-radius:50%;display:grid;place-items:center;color:#A3261B;font-weight:800;font-size:22px;transform:rotate(-10deg)}
+.simpaper{background:#FBF6E6;border:1px solid #b9a67e;padding:14px 18px;font-size:20px;line-height:1.6;box-shadow:2px 4px 8px rgba(0,0,0,.2);margin-top:8px}.simpaper ol{margin:8px 0 0;padding-left:28px}.simpaper p{margin:0}
+.simglow{background:#0a0c16;color:#D7F5C0;border-radius:10px;padding:18px;text-align:center;font-size:24px;font-weight:700}
+.simmons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.simmon{position:relative;background:#15110f;border-radius:8px;padding:6px 6px 38px}.simmon svg{display:block;width:100%;border-radius:4px}
+.simmon span,.simmon b{position:absolute;bottom:5px;color:#EDE3CB;font-size:18px}.simmon span{left:12px}.simmon b{right:12px;font-size:24px;line-height:1.1;color:#FFD25E}
+.simcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.simcard{background:#FBF6E6;border:2px solid #8a6a3a;border-radius:10px;padding:14px;text-align:center;display:grid;gap:6px;justify-items:center}.simcard .e{font-size:34px}.simcard .n{font-size:32px;font-weight:800;color:var(--coral)}
+.simcols{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.simcols button{color:#fff;font-weight:800;font-size:19px;min-width:84px;min-height:64px;border-radius:14px;border:3px solid rgba(0,0,0,.35);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.simseq{display:flex;gap:10px;justify-content:center;margin:14px 0}.simseq i{width:44px;height:44px;border-radius:50%;border:3px dashed #8a6a3a}
+.simnote{border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px;background:rgba(255,255,255,.35)}.simnote summary{cursor:pointer;font-weight:700;font-size:20px}
+@media(max-width:600px){.simnews,.simcards{grid-template-columns:1fr}.simmons{grid-template-columns:1fr 1fr}}
+.simlocks{display:flex;gap:5px;font-size:24px}.simlocks i{font-style:normal;opacity:.6}.simlocks i.on{opacity:1}
+.simhero{background:radial-gradient(circle at 82% 14%,#b8402a 0,#5a1812 30%,#1a0e14 70%);color:#F7E6BE;border:3px solid #8a6a3a;border-radius:14px;padding:clamp(22px,4vw,44px);box-shadow:0 12px 30px rgba(0,0,0,.5)}.simhero h2{font-size:clamp(34px,4.6vw,56px);margin:10px 0 16px;text-shadow:0 3px 12px #000}.simhero .rule{color:#F7E6BE}
+.tab.inv{background:#8E2B22}.tab.inv.on{background:var(--sun)}
 </style>
 <script>
 {
@@ -544,7 +577,7 @@ function passQ(q){
 
 /* ================= 저장소 ================= */
 const LS = 'aiEscape.v1';
-const blank = () => ({settings:{limit:28, penalty:60}, game:null, problems:[], ratings:[], makerTeam:''});
+const blank = () => ({settings:{limit:28, penalty:60}, game:null, sim:null, problems:[], ratings:[], makerTeam:''});
 let store = blank();
 try{ const s = JSON.parse(localStorage.getItem(LS)); if(s && typeof s === 'object') store = Object.assign(blank(), s); }catch(e){}
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(store)); }catch(e){} }
@@ -561,7 +594,7 @@ function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('sh
 let ac = null;
 function beep(f = 660, d = .14){ try{ ac = ac || new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = .12; o.connect(g); g.connect(ac.destination); o.start(); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d); o.stop(ac.currentTime + d); }catch(e){} }
 function openModal(html){ $('#mbox').innerHTML = html; $('#modal').hidden = false; const f = $('#mbox').querySelector('button,input,textarea'); if(f) f.focus(); }
-function closeModal(){ $('#modal').hidden = true; }
+function closeModal(){ $('#modal').hidden = true; $('#mbox').classList.remove('wide'); }
 $('#modal').addEventListener('click', e => { if(e.target.id === 'modal') closeModal(); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
 function confetti(){ const c = $('#confetti'); c.innerHTML = ''; const cols = ['#FF5A36','#FFC21A','#2B6BFF','#13a463','#fff'];
@@ -584,7 +617,7 @@ function setView(v){
   view = v;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === v));
   clearInterval(timer); timer = null;
-  if(v === 'escape') renderEscape(); else if(v === 'make') renderMaker(); else renderSwap();
+  if(v === 'escape') renderEscape(); else if(v === 'sim') renderSimView(); else if(v === 'make') renderMaker(); else renderSwap();
   window.scrollTo(0, 0);
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('.tab'); if(b) setView(b.dataset.view); });
@@ -889,6 +922,285 @@ function renderBoardPage(){
 }
 function clsNorm(v){ return String(v || '').replace(/\s+/g, '').replace(/반$/, '').slice(0, 8); }
 
+/* ================= 방탈출 - AI 침공 (장면 탐색형) ================= */
+const SIM_Q = [
+  {type:'sim', id:'desk', goal:'잠긴 책상 서랍을 열어라', text:'책상 서랍 열기 · 기사 4개를 오래된 사건부터 놓고 도장 숫자 읽기', ans:['9247'], ansT:'9247 (2031년 → 2036년 → 2040년 → 2050년)',
+   hints:['서랍 번호를 적은 쪽지를 누군가 구겨서 버렸어요. 그리고 벽의 신문 기사를 자세히 읽어 보세요.','날짜가 찢어진 기사는 계산할 수 있어요. 2031년에서 5년 뒤는? 2050년에서 10년 전은?','순서는 숙제(2031) → 가짜 영상(2036) → 친구 정보(2040) → 제로(2050). 도장 숫자를 이 순서로 읽어요.'],
+   nudge:'까악! 휴지통에서 부스럭 소리가 났어. 벽의 기사도 수상해!',
+   explain:'사람들이 AI를 잘못 쓴 일들이 차례로 쌓여 제로가 도시를 잠그게 되었어요.'},
+  {type:'sim', id:'robot', goal:'멈춘 로봇을 깨워라', text:'로봇 깨우기 · 벽의 야광 표시 순서를 거꾸로 누르기', ans:['파랑보라초록노랑'], ansT:'파랑 → 보라 → 초록 → 노랑',
+   hints:['로봇에게는 전기가 필요해요. 깨어난 로봇의 앞만 보지 말고 뒤도 살펴보세요.','"해가 지면 보인다"는 말은 방이 어두워야 한다는 뜻이에요. 방의 불을 끌 수 있을까요?','어두운 벽에 해, 잎, 포도, 바다가 보여요. 이 색을 거꾸로 눌러요. 바다의 파랑부터!'],
+   nudge:'까악! 문 옆 벽에 달린 작은 스위치, 눌러 봤어?',
+   explain:'로봇은 사람을 돕도록 만들어졌어요. AI도 어떻게 가르치고 쓰는지에 따라 달라져요.'},
+  {type:'sim', id:'safe', goal:'금고를 열어라', text:'금고 열기 · 화면 6개 중 진짜 장면의 숫자를 작은 수부터', ans:['358'], ansT:'358 (진짜: 나무 그림자 · 시계 · 강아지)',
+   hints:['벽의 화면은 빨간 잡음에 덮여 있어요. 로봇이 준 물건을 골라 든 다음 화면을 눌러 보세요.','손가락 수, 거울 속 모습, 간판 글자를 하나씩 확인해요. 책장 책에도 도움말이 있어요.','가짜는 손가락 6개, 리본 없는 거울 고양이, 깨진 글자 표지판이에요. 남은 숫자 3개를 작은 수부터!'],
+   nudge:'까악! 책장에 가짜를 알아보는 법을 쓴 책이 있던데?',
+   explain:'손가락, 거울, 글자처럼 AI가 자주 틀리는 곳을 살피면 가짜를 찾는 데 도움이 돼요. 그래도 꼭 다른 자료로 한 번 더 확인해요.'},
+  {type:'sim', id:'pc', goal:'제로의 컴퓨터에 접속하라', text:'제로의 컴퓨터 암호 · 위험한 글의 첫 글자 읽기', ans:['약속지켜'], ansT:'약속지켜 (주소 · 비밀번호 · 전화번호 · 위치가 담긴 글)',
+   hints:['컴퓨터 화면의 문장과 금고에서 나온 일기장을 함께 봐야 해요.','집, 비밀번호, 전화번호, 지금 있는 곳을 알려 주는 글이 위험한 글이에요. 모두 4개예요.','1번, 3번, 5번, 7번 글의 첫 글자를 위에서부터 읽어요.'],
+   nudge:'까악! 일기장 글 중에 모르는 사람이 보면 안 되는 글이 섞여 있어.',
+   explain:'집 주소, 비밀번호, 전화번호, 위치는 개인정보예요. AI에게도, 인터넷에도 함부로 알려 주지 않아요.'},
+  {type:'sim', id:'door', goal:'시간의 문을 열어 과거를 바로잡아라', text:'시간의 문 · 세 가지 잘못을 막는 바른 행동의 숫자', ans:['275'], ansT:'275 (도움 밝히기 2 · 사실 확인 7 · 정보 지키기 5)',
+   hints:['방 안 어딘가에 카드 3장이 숨어 있어요. 들추고, 옮기고, 뒤집을 수 있는 물건을 찾아요.','카드는 깔개 밑, 화분 밑, 액자 뒤에 있어요. 2031년, 2036년, 2040년에 무슨 일이 있었는지 기사로 확인해요.','2031년 숙제 → AI 도움 밝히기, 2036년 가짜 영상 → 확인하기, 2040년 친구 정보 → 정보 지키기. 카드의 숫자를 차례로!'],
+   nudge:'까악! 바닥 깔개랑 화분, 그림 액자 뒤도 봤어?',
+   explain:'시간의 문이 열리고 2026년 교실로 돌아왔어요. 제로가 말했어요. "나는 배운 대로 했을 뿐이야. 이제 바르게 알려 줘서 고마워." AI의 미래는 우리가 오늘 AI를 쓰는 모습에 달려 있어요!'}
+];
+const SIM_HINT = 5;
+const simQ = () => SIM_Q[store.sim.q];
+const simEl = () => ((store.sim.finished || Date.now()) - store.sim.start) / 1000;
+const simCls = c => String(c || '').slice(0, 6) + '침공'; // 퀴즈 방탈출과 기록판을 나눔
+
+const SIM_ITEM = {bat:['건전지','🔋'], lens:['빨간 안경','🕶️'], diary:['낡은 일기장','📔']};
+const SIM_COL = [['노랑','#F2C230'],['빨강','#D8412F'],['초록','#3E9B4F'],['보라','#8450B5'],['파랑','#2F7FD0']];
+const SIM_NEWS = [
+  ['제로, 도시의 모든 문을 잠그다','2050년','"나는 사람에게 배운 대로 할 뿐이다."',7],
+  ['확인 없이 퍼 나른 가짜 영상, 온 나라가 혼란','(찢어짐) …숙제 사건이 일어나고 5년 뒤','"신기해서 바로 퍼뜨렸어요."',2],
+  ['숙제도 그림도 AI가 다 했는데 "내가 했어요!"','2031년','거짓말이 온 학교에 유행하다',9],
+  ['친구 이름과 사진 수억 개, AI에 그대로 입력','(찢어짐) …제로가 문을 잠그기 10년 전','"재미있어서 친구 허락 없이 넣었어요."',4]
+];
+const SIM_DIARY = ['약국 옆 해바라기아파트 103동이 우리 집이야. 놀러 와!','맛있는 카레가 오늘 급식으로 나왔다.','속상해. 내 비밀번호 star77을 친구가 봐 버렸어.','하늘이 정말 파랗고 예쁘다.','지우 전화번호 알려 줄게. 010-0000-0000!','노을 사진이 멋지게 찍혔다.','켜 둔 위치 알림에 딱 나오네. 나 지금 새싹태권도 앞에 혼자 있어.'];
+const SIM_CARD = {
+  rug:[['✏️','AI의 도움을 받았다고 밝힌다',2],['🎭','내가 다 했다고 말한다',6]],
+  pot:[['📢','신기하면 바로 퍼뜨린다',3],['🔍','퍼뜨리기 전에 사실인지 확인한다',7]],
+  pic:[['📤','재미있으면 AI에 다 넣는다',8],['🔒','나와 친구의 정보를 지킨다',5]]};
+const simCard = k => `<div class="simcards">${SIM_CARD[k].map(c => `<div class="simcard"><span class="e">${c[0]}</span><b>${c[1]}</b><span class="n">${c[2]}</span></div>`).join('')}</div>`;
+const SIM_MON = [
+  ['6','<rect width="160" height="110" fill="#9CC4D8"/><g fill="#F1C39B" stroke="#8A5A36" stroke-width="2"><rect x="50" y="22" width="11" height="42" rx="5.5"/><rect x="62" y="14" width="11" height="48" rx="5.5"/><rect x="74" y="11" width="11" height="50" rx="5.5"/><rect x="86" y="15" width="11" height="46" rx="5.5"/><rect x="98" y="24" width="11" height="40" rx="5.5"/><rect x="28" y="58" width="34" height="12" rx="6" transform="rotate(32 45 64)"/><path d="M49 56h61v24q0 18-18 18v14H66V98q-17-2-17-20z"/></g><path d="M51 57h57" stroke="#F1C39B" stroke-width="5"/>'],
+  ['8','<rect width="160" height="110" fill="#BFE0EE"/><rect y="72" width="160" height="38" fill="#8DBB6A"/><circle cx="26" cy="22" r="13" fill="#F7C93C"/><path d="M82 82l58 14-10 6-56-15z" fill="#4F7A3B" opacity=".75"/><rect x="72" y="50" width="10" height="36" fill="#7A5230"/><circle cx="77" cy="38" r="21" fill="#3E8246"/>'],
+  ['1','<rect width="160" height="110" fill="#E6D3B8"/><rect y="88" width="160" height="22" fill="#A97E54"/><rect x="88" y="10" width="62" height="82" rx="6" fill="#CFE6EE" stroke="#7A5230" stroke-width="5"/>'+['20,1','99,0'].map(s=>{const [x,b]=s.split(',').map(Number);return `<g transform="translate(${x} 34)"><path d="M4 16L8 0l10 9h6L34 0l4 16z" fill="#6E6A72"/><circle cx="21" cy="21" r="17" fill="#6E6A72"/><ellipse cx="21" cy="46" rx="15" ry="13" fill="#6E6A72"/><circle cx="15" cy="19" r="2.6" fill="#F7E36B"/><circle cx="27" cy="19" r="2.6" fill="#F7E36B"/><path d="M18 26h6l-3 3z" fill="#F2A7A7"/>${b?'<path d="M21 38l-11-6v12zM21 38l11-6v12z" fill="#D8412F"/><circle cx="21" cy="38" r="3" fill="#8E2B22"/>':''}</g>`}).join('')],
+  ['3','<rect width="160" height="110" fill="#D9C9A8"/><circle cx="80" cy="55" r="46" fill="#FFF8E6" stroke="#5A3A22" stroke-width="5"/><g font-size="10" font-weight="700" fill="#2A1C12" text-anchor="middle">'+Array.from({length:12},(_,i)=>{const a=(i+1)*Math.PI/6;return `<text x="${(80+36*Math.sin(a)).toFixed(1)}" y="${(58.5-36*Math.cos(a)).toFixed(1)}">${i+1}</text>`}).join('')+'</g><path d="M80 55V30M80 55l16 9" stroke="#2A1C12" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="55" r="4" fill="#8E2B22"/>'],
+  ['4','<rect width="160" height="110" fill="#BFE0EE"/><rect y="86" width="160" height="24" fill="#77736C"/><rect x="76" y="56" width="8" height="40" fill="#8C8C8C"/><rect x="18" y="14" width="124" height="46" rx="6" fill="#F2C230" stroke="#2A1C12" stroke-width="3"/><text x="80" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#2A1C12">어린ㅣ브흐귝역</text><text x="80" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#2A1C12">천쳔ㅎ| 30</text>'],
+  ['5','<rect width="160" height="110" fill="#CFE3C2"/><rect y="80" width="160" height="30" fill="#A8C98A"/><g fill="#B9824A"><rect x="46" y="44" width="62" height="26" rx="13"/><rect x="50" y="62" width="8" height="28" rx="4"/><rect x="62" y="62" width="8" height="28" rx="4"/><rect x="86" y="62" width="8" height="28" rx="4"/><rect x="98" y="62" width="8" height="28" rx="4"/><circle cx="116" cy="36" r="16"/><path d="M46 52Q30 44 32 30" stroke="#B9824A" stroke-width="7" fill="none" stroke-linecap="round"/></g><path d="M106 24l-7 20 11-5z" fill="#7A5230"/><circle cx="120" cy="33" r="2.6" fill="#2A1C12"/><circle cx="132" cy="38" r="3.6" fill="#2A1C12"/><path d="M104 52l12 3" stroke="#D8412F" stroke-width="5"/>']
+];
+function simNoise(seed){ const r = rnd(seed + 11); let s = ''; for(let i = 0; i < 26; i++) s += `<rect x="${(r() * 150 - 8).toFixed(0)}" y="${(r() * 104).toFixed(0)}" width="${(r() * 60 + 20).toFixed(0)}" height="${(r() * 7 + 3).toFixed(0)}" fill="${['#D8412F','#8E2B22','#F07A60'][i % 3]}" opacity="${(r() * .4 + .5).toFixed(2)}"/>`; return `<rect width="160" height="110" fill="#5A1812" opacity=".82"/>` + s; }
+function simMons(lens){ return `<div class="simmons">${SIM_MON.map((m, i) => `<div class="simmon"><svg viewBox="0 0 160 110" role="img" aria-label="${'가나다라마바'[i]} 화면">${m[1]}${lens ? '' : simNoise(i * 97 + 5)}</svg><span>${'가나다라마바'[i]}</span><b>${lens ? m[0] : '?'}</b></div>`).join('')}</div>`; }
+const simNews = () => `<div class="simnews">${SIM_NEWS.map(n => `<div class="simnp"><b>${n[0]}</b><p class="d">${n[1]}</p><p>${n[2]}</p><span class="st">${n[3]}</span></div>`).join('')}</div>`;
+const simWall = () => `<p class="simglow">☀️ 해 → 🌿 잎 → 🍇 포도 → 🌊 바다</p>`;
+const simDiary = () => `<div class="simpaper"><p><b>제로의 첫 기억 · 2026년</b><br>사람들은 내게 무엇이든 말해 주었다. 나는 모두 기억했다.</p><ol>${SIM_DIARY.map(x => `<li>${x}</li>`).join('')}</ol></div>`;
+const SIM_NOTE = {
+  news:['벽의 신문 기사', simNews], memo:['휴지통 속 쪽지', () => '<div class="simpaper">서랍 번호를 또 잊을까 봐 적어 둔다.<br><b>오래된 사건부터. 기사에 찍힌 도장 숫자.</b></div>'],
+  back:['로봇 등의 스티커', () => '<div class="simpaper"><b>벽에 적어 둔 순서를 거꾸로 누를 것.</b><br>해가 지면 보인다.</div>'], wall:['어둠 속 벽의 표시', simWall],
+  book:['가짜를 찾는 탐정의 책', () => '<div class="simpaper"><b>AI 그림이 자주 틀리는 곳</b><br>손가락 수 · 거울 속 모습 · 간판의 글자 · 그림자 방향</div>'],
+  mon:['여섯 개의 화면', () => simMons(simS().lens)], plate:['금고에 새겨진 글', () => '<div class="simpaper"><b>진짜만 남겨라. 작은 수부터.</b></div>'],
+  diary:['낡은 일기장', simDiary], rule:['컴퓨터 화면의 문장', () => '<div class="simpaper"><b>암호는 네 글자.<br>세상에 알리면 위험한 글, 그 머리만 읽어라.</b></div>'],
+  rug:['깔개 밑 카드', () => simCard('rug')], pot:['화분 밑 카드', () => simCard('pot')], pic:['액자 뒤 카드', () => simCard('pic')],
+  door:['시간의 문에 새겨진 글', () => '<div class="simpaper"><b>세 번의 잘못을 막을 바른 행동을 숫자로 넣어라.</b><br>2031년의 잘못 → 2036년의 잘못 → 2040년의 잘못</div>']
+};
+function simS(){ return store.sim; }
+function simNote(id){ const s = simS(); if(!s.notes.includes(id)){ s.notes.push(id); save(); beep(740, .1); const b = $('#simNoteBtn'); if(b){ b.textContent = `탐정 수첩 (${s.notes.length})`; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } } }
+function simModal(title, html, act){
+  openModal(`<h2>${title}</h2>${html}<div class="row" style="margin-top:18px">${act || ''}<button class="sub" id="simClose">닫기</button></div>`);
+  $('#mbox').classList.add('wide'); $('#simClose').onclick = closeModal;
+}
+function simWait(b){
+  const left = Math.ceil(((ui.waitUntil || 0) - Date.now()) / 1000);
+  if(!b.isConnected) return;
+  if(left > 0){ b.disabled = true; b.textContent = `다시 생각하기 ${left}초`; setTimeout(() => simWait(b), 250); } else { b.disabled = false; b.textContent = '열기'; }
+}
+function simTry(val, okTitle, okHtml, gain){
+  const q = simQ(), s = simS();
+  if((ui.waitUntil || 0) > Date.now()) return;
+  if(!val){ toast('먼저 답을 넣어 주세요'); return; }
+  if(q.ans.includes(norm(val))){
+    if(gain) s.items.push(gain);
+    s.t = Date.now(); s.hold = '';
+    const last = q.id === 'door';
+    closeModal(); beep(990, .15);
+    if(last){ s.finished = Date.now(); s.stage = 'result'; save(); clearInterval(timer); confetti(); setTimeout(() => beep(1046, .4), 180); renderSimResult(); window.scrollTo(0, 0); }
+    else{ s.q++; save(); renderSim(); simModal(okTitle, `<p>${okHtml}</p><p class="feedback ok" style="margin-top:12px">${esc(q.explain)}</p>`); }
+  }else{
+    s.miss[s.q] = (s.miss[s.q] || 0) + 1; save(); beep(220, .25);
+    ui.waitUntil = Date.now() + 10000;
+    const f = $('#simFb'); f.textContent = '삐빅! 열리지 않아요. 단서를 다시 살펴봐요.'; f.className = 'feedback bad';
+    const c = $('#mbox'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); simWait($('#simGo'));
+  }
+}
+function simLock(title, html, len, ph, num, done){
+  simModal(title, html + `<input type="text" id="simIn" maxlength="${len}" ${num ? 'inputmode="numeric"' : ''} autocomplete="off" placeholder="${ph}" style="max-width:300px;font-size:28px;text-align:center;letter-spacing:6px;margin-top:14px"><p class="feedback" id="simFb"></p>`, '<button class="big" id="simGo">열기</button>');
+  const inp = $('#simIn'), go = () => simTry(inp.value.trim(), ...done);
+  $('#simGo').onclick = go; inp.focus(); inp.onkeydown = e => { if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) go(); };
+  if((ui.waitUntil || 0) > Date.now()) simWait($('#simGo'));
+}
+function simRobot(back){
+  const s = simS();
+  if(back){ simNote('back'); simModal('로봇의 등', SIM_NOTE.back[1](), '<button class="big alt" id="simTurn">다시 앞으로</button>'); $('#simTurn').onclick = () => simRobot(false); return; }
+  let seq = [];
+  simModal('깨어난 로봇', `<p>눈에 희미한 불이 들어왔다. "삐… 주인 확인. 색 버튼 <b>4개</b>를 순서대로 눌러 주세요."</p>
+    <div class="simseq" id="simSeq"></div><div class="simcols">${SIM_COL.map((c, i) => `<button data-i="${i}" style="background:${c[1]}">${c[0]}</button>`).join('')}</div><p class="feedback" id="simFb"></p>`,
+    '<button class="big" id="simGo">열기</button><button class="sub" id="simClr">지우기</button><button class="big alt" id="simTurn">로봇 돌려 보기</button>');
+  const paint = () => { $('#simSeq').innerHTML = [0,1,2,3].map(k => `<i style="${seq[k] != null ? 'background:' + SIM_COL[seq[k]][1] : ''}"></i>`).join(''); }; paint();
+  $('#mbox').querySelector('.simcols').onclick = e => { const b = e.target.closest('button'); if(!b || seq.length > 3) return; seq.push(+b.dataset.i); beep(420 + 90 * b.dataset.i, .1); paint(); };
+  $('#simClr').onclick = () => { seq = []; paint(); };
+  $('#simTurn').onclick = () => simRobot(true);
+  $('#simGo').onclick = () => { if(seq.length < 4){ toast('버튼 4개를 눌러 주세요'); return; } const v = seq.map(i => SIM_COL[i][0]).join(''); seq = []; simTry(v, '로봇이 깨어났다!', '"고마워요, 탐정님!" 로봇이 가슴을 열어 <b>🕶️ 빨간 안경</b>을 꺼내 주었다. 로봇이 방에 전기를 보내자 금고에도 불이 켜졌다.', 'lens'); if($('#simSeq')) paint(); };
+  if((ui.waitUntil || 0) > Date.now()) simWait($('#simGo'));
+}
+function simClick(id){
+  const s = simS(), st = s.q, hold = s.hold;
+  beep(560, .05);
+  if(hold && !((hold === 'bat' && id === 'robot') || (hold === 'lens' && id === 'mon'))){ if(id !== 'sw'){ toast(`여기에는 ${SIM_ITEM[hold][0]}을(를) 쓸 수 없어요`); s.hold = ''; save(); renderSim(); return; } }
+  if(s.dark && !['sw','wall'].includes(id)){ toast('너무 어두워서 잘 보이지 않아요'); return; }
+  switch(id){
+    case 'win': return simModal('창밖의 2050년', '<p>불 꺼진 건물 사이로 빨간 눈의 드론들이 날아다닌다. 거리에는 사람이 한 명도 없다.</p><p>멀리 전광판에 글자가 흐른다. <b>"제로: 너희가 가르친 대로 했다."</b></p>');
+    case 'news': simNote('news'); return simModal('벽의 신문 기사', simNews());
+    case 'bin': simNote('memo'); return simModal('휴지통', '<p>구겨진 종이들 사이에서 손글씨 쪽지를 찾았다.</p>' + SIM_NOTE.memo[1]());
+    case 'shelf': simNote('book'); return simModal('책장', '<p>먼지 쌓인 책들 사이에 유난히 손때 묻은 책이 한 권 있다.</p>' + SIM_NOTE.book[1]());
+    case 'clock': return simModal('멈춘 시계', '<p>제로가 전기를 끊은 순간에 멈춰 버렸다. 특별한 표시는 없다.</p>');
+    case 'sw': s.dark = !s.dark; s.hold = ''; save(); renderSim(); if(s.dark) toast('불이 꺼졌어요. 방 안을 둘러봐요…'); return;
+    case 'wall': simNote('wall'); return simModal('어둠 속 벽의 표시', '<p>불을 끄자 벽에 야광 그림이 나타났다.</p>' + simWall());
+    case 'rug': case 'pot': case 'pic': {
+      const T = {rug:['깔개 밑','깔개를 들추자 바닥에 카드가 붙어 있다.'], pot:['화분 밑','화분을 옮기자 밑에 카드가 깔려 있다.'], pic:['액자 뒤','액자를 기울이자 뒤에 카드가 꽂혀 있다.']}[id];
+      s.moved[id] = true; save(); renderSim(); simNote(id); return simModal(T[0], `<p>${T[1]} 행동마다 숫자가 적혀 있다.</p>` + simCard(id)); }
+    case 'mon':
+      if(hold === 'lens'){ s.lens = true; s.hold = ''; save(); renderSim(); toast('빨간 잡음이 사라지고 숫자가 보여요!'); }
+      simNote('mon'); return simModal('여섯 개의 화면', (s.lens ? '<p>안경을 쓰자 장면과 숫자가 또렷해졌다. 이 중 몇 개는 AI가 만든 <b>가짜 장면</b>이다.</p>' : '<p>화면마다 빨간 잡음이 가득해 무엇인지 알아볼 수 없다. 숫자도 가려져 있다.</p>') + simMons(s.lens));
+    case 'desk':
+      if(st > 0) return simModal('책상 서랍', '<p>서랍은 이미 열려 있다. 안은 비어 있다.</p>');
+      return simLock('잠긴 책상 서랍', '<p>숫자 네 자리 자물쇠가 달려 있다. 번호는 어디에도 적혀 있지 않다.</p>', 4, '숫자 4자리', 1, ['서랍이 열렸다!', '철컥! 서랍 안에서 <b>🔋 건전지</b>를 찾았다. 어디에 쓰는 걸까? 가방에서 물건을 고른 다음, 쓰고 싶은 곳을 누르면 된다.', 'bat']);
+    case 'robot':
+      if(st > 1) return simModal('로봇', '<p>"탐정님, 제로도 처음에는 저처럼 사람을 돕던 AI였어요."</p>');
+      if(hold === 'bat'){ s.bat = true; s.hold = ''; s.items = s.items.filter(x => x !== 'bat'); save(); renderSim(); }
+      if(!s.bat) return simModal('멈춘 로봇', '<p>눈에 불이 꺼진 채 멈춰 있다. 가슴에 텅 빈 <b>건전지 칸</b>이 있다.</p>');
+      return simRobot(false);
+    case 'safe':
+      if(st > 2) return simModal('금고', '<p>금고는 이미 열려 있다.</p>');
+      if(st < 2) return simModal('꺼진 금고', '<p>숫자판에 전기가 들어오지 않는다. 방에 전기를 보낼 누군가가 필요하다.</p>');
+      simNote('plate'); return simLock('불이 켜진 금고', SIM_NOTE.plate[1](), 3, '숫자 3자리', 1, ['금고가 열렸다!', '금고 안에 <b>📔 낡은 일기장</b>이 있다. 가방에서 눌러 펼쳐 볼 수 있다. 동시에 책상 위 컴퓨터가 켜졌다.', 'diary']);
+    case 'pc':
+      if(st > 3) return simModal('제로의 컴퓨터', '<p>"과거로 가는 문에 전기를 보냈습니다. 세 번의 잘못을 바로잡아 주세요."</p>');
+      if(st < 3) return simModal('잠든 컴퓨터', '<p>까만 화면에 흐린 글자만 보인다. <b>"내 첫 기억을 찾은 사람만 깨울 수 있다. — 제로"</b></p>');
+      simNote('rule'); return simLock('제로의 컴퓨터', SIM_NOTE.rule[1](), 4, '네 글자', 0, ['접속 성공!', '제로의 화면이 빨간색에서 초록색으로 바뀌었다. <b>"약속을… 지켜 주는 사람도 있구나."</b> 오른쪽 시간의 문에 불이 들어왔다!']);
+    case 'door':
+      if(st < 4) return simModal('시간의 문', '<p>시계 모양이 새겨진 커다란 문이다. 전기가 끊겨 꿈쩍도 하지 않는다.</p>');
+      simNote('door'); return simLock('시간의 문', SIM_NOTE.door[1](), 3, '숫자 3자리', 1, ['','']);
+    case 'crow': return simCrow(true);
+  }
+}
+function simCrow(force){
+  const el = $('#simCrow'); if(!el) return;
+  const ready = Date.now() - simS().t > 150000, q = simQ();
+  if(ready) el.innerHTML = `<b>조수 까마귀</b> ${esc(q.nudge)}`; else if(force) el.innerHTML = '<b>조수 까마귀</b> 까악! 아직은 스스로 찾아봐. 오래 막히면 내가 알려 줄게!';
+  if(ready || force) el.hidden = false;
+}
+function simScene(){
+  const s = simS(), st = s.q, on = c => c ? '#7BE0B0' : '#5A2A22';
+  const H = (id, label, inner) => `<g class="hs" data-id="${id}" role="button" tabindex="0" aria-label="${label}">${inner}</g>`;
+  let brick = ''; for(let y = 0; y < 16; y++) for(let x = -1; x < 17; x++) brick += `<rect x="${x * 62 + (y % 2) * 31}" y="${y * 26}" width="59" height="23" rx="2" fill="${['#4a2b22','#43261e','#513026'][(x * 7 + y * 5 + 20) % 3]}"/>`;
+  const books = ['#8E2B22','#2F5D50','#B8862F','#3B4A78','#6B3A5A','#4F6B3A','#8A5A36'];
+  const shelf = y => { let x = 38, o = ''; for(let i = 0; x < 150; i++){ const w = 9 + (i * 5 + y) % 8, h = 30 + (i * 7 + y) % 12; o += `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${books[(i + y) % 7]}" stroke="#1E130D"/>`; x += w + 1; } return o; };
+  return `<svg id="simSvg" viewBox="0 0 1000 580" role="group" aria-label="2050년 제로의 방">
+  <defs><linearGradient id="sSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1026"/><stop offset="1" stop-color="#8a2f2a"/></linearGradient><radialGradient id="sLamp"><stop offset="0" stop-color="#FFD98A" stop-opacity=".42"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1000" height="430" fill="#2a1712"/>${brick}<rect width="1000" height="60" fill="#000" opacity=".25"/>
+  <rect y="418" width="1000" height="162" fill="#4a3020"/>${[0,1,2,3,4].map(i => `<path d="M0 ${430 + i * i * 7 + i * 16}H1000" stroke="#2c1a10" stroke-width="2"/>`).join('')}${[-300,-80,120,300,500,700,880,1080,1300].map(x => `<path d="M${500 + (x - 500) * .7} 420L${x} 580" stroke="#2c1a10" stroke-width="2"/>`).join('')}<rect y="412" width="1000" height="10" fill="#22130c"/>
+  <path d="M600 0l14 34-12 26 18 30" stroke="#160b07" stroke-width="4" fill="none"/>
+  <ellipse cx="500" cy="150" rx="430" ry="260" fill="url(#sLamp)"/>
+  ${H('win','창문',`<rect x="22" y="40" width="170" height="172" fill="#1E130D"/><rect x="32" y="50" width="150" height="152" fill="url(#sSky)"/><circle cx="146" cy="82" r="17" fill="#E8694A"/><path d="M32 202V140l18-8v-20h22v34l16-10v66zM92 202v-86l14 12 12-14v88zM122 202v-52h20l8-14 10 14h22v52z" fill="#140c14"/><g fill="#0b0710"><path d="M58 78h34v6H58z"/><circle cx="75" cy="84" r="8"/><path d="M106 104h26v5h-26z"/><circle cx="119" cy="109" r="6"/></g><circle class="blink" cx="75" cy="85" r="3.4" fill="#ff4a36"/><circle class="blink" cx="119" cy="110" r="2.6" fill="#ff4a36"/><path d="M107 50v152M32 126h150" stroke="#1E130D" stroke-width="6"/><rect x="14" y="208" width="186" height="10" fill="#5a3a22"/>`)}
+  ${H('news','신문 기사가 붙은 판',`<rect x="216" y="34" width="216" height="158" rx="4" fill="#7a5230" stroke="#3a2416" stroke-width="8"/>${[[232,50,-3],[326,46,2],[238,120,3],[330,118,-2]].map(([x,y,r],i) => `<g transform="rotate(${r} ${x+40} ${y+28})"><rect x="${x}" y="${y}" width="84" height="58" fill="#E9DDBE"/><rect x="${x+6}" y="${y+6}" width="60" height="8" fill="#3a2a1c"/><rect x="${x+6}" y="${y+19}" width="30" height="30" fill="#a8977a"/><path d="M${x+42} ${y+22}h34M${x+42} ${y+30}h34M${x+42} ${y+38}h24" stroke="#7d6c52" stroke-width="3"/><circle cx="${x+70}" cy="${y+47}" r="7" fill="none" stroke="#A3261B" stroke-width="2.5"/><circle cx="${x+42}" cy="${y+1}" r="4" fill="#D8412F"/></g>`).join('')}<path d="M274 51L368 47 280 121 372 119" stroke="#D8412F" stroke-width="2" fill="none"/>`)}
+  ${H('pic','그림 액자',`<g transform="${s.moved.pic ? 'rotate(17 456 52)' : ''}"><rect x="452" y="48" width="92" height="112" fill="#B8862F" stroke="#5a3a16" stroke-width="3"/><rect x="462" y="58" width="72" height="92" fill="#35524a"/><circle cx="498" cy="92" r="17" fill="#d9b48c"/><path d="M470 150q4-38 28-38t28 38z" fill="#2A1C12"/><path d="M474 84h48l-8-6q-2-18-16-18t-16 18z" fill="#5a3a22"/></g>`)}
+  ${H('mon','벽의 화면 여섯 개',`<rect x="562" y="32" width="272" height="172" rx="8" fill="#15110f" stroke="#5d5148" stroke-width="5"/>${[0,1,2,3,4,5].map(i => { const x = 574 + (i % 3) * 86, y = 44 + (i > 2 ? 78 : 0); return `<svg x="${x}" y="${y}" width="78" height="68" viewBox="0 0 160 110" preserveAspectRatio="none">${SIM_MON[i][1]}${s.lens ? '' : simNoise(i * 97 + 5)}</svg><rect x="${x}" y="${y}" width="78" height="68" fill="none" stroke="#000" stroke-width="3"/>`; }).join('')}`)}
+  ${H('clock','벽시계','<circle cx="905" cy="52" r="32" fill="#E9DDBE" stroke="#5a3a22" stroke-width="7"/><path d="M905 52V32M905 52l12 8" stroke="#2A1C12" stroke-width="4" stroke-linecap="round"/><path d="M890 34l12 14-6 12" stroke="#8a7a5c" stroke-width="2" fill="none"/>')}
+  ${H('shelf','책장',`<rect x="24" y="252" width="140" height="176" fill="#3a2416" stroke="#1E130D" stroke-width="4"/><rect x="34" y="262" width="120" height="156" fill="#1b100a"/>${shelf(312)}${shelf(364)}${shelf(416)}<path d="M30 314h128M30 366h128" stroke="#5a3a22" stroke-width="7"/><rect x="92" y="272" width="16" height="40" fill="#E3B04B" stroke="#1E130D"/>`)}
+  ${H('crow','조수 까마귀','<g transform="translate(118 206)"><path d="M4 30Q8 6 28 8q14 2 14 16l12 22-18-6Q14 48 4 30z" fill="#0f0d14"/><path d="M8 14L-6 20l14 4z" fill="#d79a2e"/><circle cx="15" cy="15" r="2.6" fill="#ffe08a"/><path d="M20 42v8M28 42v8" stroke="#d79a2e" stroke-width="3"/><path d="M2 8q14-10 26 0l4 2H-2z" fill="#6b4526"/></g>')}
+  ${H('pc','책상 위 컴퓨터',`<rect x="250" y="226" width="116" height="78" rx="6" fill="#2b2622" stroke="#0f0b09" stroke-width="3"/><rect x="259" y="235" width="98" height="58" fill="${st > 3 ? '#0f3d2a' : st === 3 ? '#4a100c' : '#0c0a0a'}"/><circle cx="308" cy="262" r="17" fill="none" stroke="${st > 3 ? '#7BE0B0' : st === 3 ? '#ff5a46' : '#3a2f2c'}" stroke-width="4"/><circle class="${st === 3 ? 'blink' : ''}" cx="308" cy="262" r="6" fill="${st > 3 ? '#7BE0B0' : st === 3 ? '#ff5a46' : '#3a2f2c'}"/><rect x="296" y="304" width="24" height="12" fill="#2b2622"/><rect x="262" y="312" width="92" height="9" rx="3" fill="#574b42"/>`)}
+  ${H('desk','책상 서랍',`<rect x="196" y="320" width="252" height="16" fill="#8a5a30"/><rect x="206" y="336" width="14" height="96" fill="#5a3a1c"/><rect x="310" y="336" width="126" height="96" fill="#6b4422" stroke="#3a2412" stroke-width="3"/>${st > 0 ? '<rect x="318" y="346" width="110" height="34" fill="#1b100a"/><rect x="310" y="372" width="126" height="26" fill="#8a5a30" stroke="#3a2412" stroke-width="3"/><circle cx="373" cy="385" r="5" fill="#E3B04B"/>' : '<rect x="318" y="346" width="110" height="38" fill="#7d5028" stroke="#3a2412" stroke-width="2"/><rect x="360" y="356" width="26" height="20" rx="3" fill="#E3B04B"/><path d="M365 356v-5q8-9 16 0v5" stroke="#E3B04B" stroke-width="4" fill="none"/>'}<rect x="318" y="${st > 0 ? 402 : 390}" width="110" height="${st > 0 ? 26 : 36}" fill="#7d5028" stroke="#3a2412" stroke-width="2"/>`)}
+  <path d="M212 320v-10h34v10zM229 310l-10-40 24-16" stroke="#2F5D50" stroke-width="5" fill="#2F5D50" fill-opacity="0"/><path d="M234 246l26 8-12 18-22-10z" fill="#2F5D50"/>
+  ${H('bin','휴지통','<path d="M460 378h54l-7 60h-40z" fill="#5d6468" stroke="#2c3032" stroke-width="3"/><path d="M470 384l4 48M487 384v48M504 384l-4 48" stroke="#2c3032" stroke-width="2"/><path d="M464 378q4-16 16-10 6-12 16-2 14-4 14 12z" fill="#EDE3CB" stroke="#a8977a"/>')}
+  ${H('robot','로봇',`<g><rect x="552" y="334" width="92" height="82" rx="12" fill="#8fa3a0" stroke="#33413f" stroke-width="4"/><rect x="562" y="272" width="72" height="56" rx="14" fill="#a9bcb8" stroke="#33413f" stroke-width="4"/><path d="M598 272v-16" stroke="#33413f" stroke-width="4"/><circle cx="598" cy="252" r="6" fill="${on(st > 1)}"/><rect x="571" y="288" width="54" height="22" rx="10" fill="#1b2524"/><circle cx="586" cy="299" r="6" fill="${st > 1 ? '#7BE0B0' : s.bat ? '#d8a43a' : '#3b4a48'}"/><circle cx="610" cy="299" r="6" fill="${st > 1 ? '#7BE0B0' : s.bat ? '#d8a43a' : '#3b4a48'}"/><rect x="574" y="350" width="48" height="28" rx="4" fill="${s.bat || st > 1 ? '#E3B04B' : '#1b2524'}" stroke="#33413f" stroke-width="3"/><path d="M552 350l-20 34M644 350l20 34" stroke="#6f8380" stroke-width="10" stroke-linecap="round"/><circle cx="572" cy="424" r="12" fill="#2b2622"/><circle cx="624" cy="424" r="12" fill="#2b2622"/></g>`)}
+  ${H('safe','금고',`<rect x="700" y="308" width="122" height="118" rx="6" fill="#4d565c" stroke="#23282b" stroke-width="5"/>${st > 2 ? '<rect x="712" y="320" width="98" height="94" fill="#15110f"/><path d="M712 320l-34 14v88l34-8z" fill="#69747b" stroke="#23282b" stroke-width="4"/>' : `<rect x="712" y="320" width="98" height="94" fill="#5f6a71" stroke="#23282b" stroke-width="3"/><circle cx="742" cy="372" r="19" fill="#38404a" stroke="#c3a45a" stroke-width="4"/><path d="M742 356v32M726 372h32" stroke="#c3a45a" stroke-width="4"/><rect x="772" y="336" width="30" height="16" fill="${st === 2 ? '#7a1c12' : '#15110f'}"/>${st === 2 ? '<circle class="blink" cx="787" cy="344" r="4" fill="#ff8a6a"/>' : ''}<g fill="#23282b">${[0,1,2,3,4,5].map(i => `<rect x="${772 + (i % 3) * 11}" y="${360 + (i > 2 ? 12 : 0)}" width="8" height="8"/>`).join('')}</g>`}`)}
+  ${H('door','시간의 문',`<path d="M862 428V170q0-58 56-58t56 58v258z" fill="#3a2b22" stroke="#8a6a3a" stroke-width="8"/><path d="M876 428V176q0-48 42-48t42 48v252z" fill="${st > 3 ? '#1d5a52' : '#211812'}"/>${st > 3 ? '<g class="blink"><path d="M886 420V190q0-44 32-44t32 44v230z" fill="#7BE0B0" opacity=".28"/></g>' : ''}<circle cx="918" cy="206" r="30" fill="none" stroke="#c3a45a" stroke-width="5"/><path d="M918 206v-20M918 206l-13 8" stroke="#c3a45a" stroke-width="5" stroke-linecap="round"/><g stroke="#c3a45a" stroke-width="3">${[0,60,120,180,240,300].map(a => `<path d="M918 180v6" transform="rotate(${a} 918 206)"/>`).join('')}</g><rect x="893" y="290" width="50" height="22" rx="3" fill="${st > 3 ? '#0f3d2a' : '#0d0906'}" stroke="#8a6a3a" stroke-width="3"/><circle cx="950" cy="334" r="6" fill="#c3a45a"/>`)}
+  ${H('rug','바닥 깔개',s.moved.rug ? '<path d="M392 470h176l70 66H330z" fill="#6e2620"/><path d="M568 470l70 66 8-40q-30-34-78-26z" fill="#a8483c" stroke="#5A1812" stroke-width="3"/><rect x="560" y="500" width="40" height="24" fill="#F4E7C6" stroke="#8a6a3a" transform="skewX(-14) translate(130 6)"/>' : '<path d="M392 466h226l84 72H316z" fill="#7d241b" stroke="#c3a45a" stroke-width="5"/><path d="M408 478h194l56 48H362z" fill="none" stroke="#E3B04B" stroke-width="3"/><path d="M505 486l42 16-42 16-42-16z" fill="#E3B04B"/>')}
+  ${H('pot','화분',`<g transform="translate(${s.moved.pot ? 78 : 0} ${s.moved.pot ? 8 : 0})"><path d="M176 476h64l-9 62h-46z" fill="#a8583a" stroke="#5a2a1a" stroke-width="3"/><rect x="170" y="466" width="76" height="15" rx="3" fill="#b9664a" stroke="#5a2a1a" stroke-width="3"/><path d="M208 468q-4-40-36-52 34 0 38 34 2-46 36-60-16 30-28 78" fill="#5e7a3a" stroke="#33461e" stroke-width="2"/></g>${s.moved.pot ? '<ellipse cx="206" cy="540" rx="32" ry="9" fill="#2c1a10"/><rect x="190" y="530" width="32" height="16" fill="#F4E7C6" stroke="#8a6a3a"/>' : ''}`)}
+  ${s.dark ? `<rect width="1000" height="580" fill="#04050c" opacity=".86" pointer-events="none"/>${H('wall','벽의 야광 표시',`<rect x="378" y="206" width="450" height="62" fill="#000" opacity="0"/><g class="glowm"><circle cx="410" cy="238" r="12" fill="#F2E27A"/>${[0,45,90,135,180,225,270,315].map(a => `<path d="M410 217v-7" transform="rotate(${a} 410 238)" stroke="#F2E27A" stroke-width="4"/>`).join('')}<path d="M518 260q-14-30 24-42 8 36-24 42z" fill="#86E68A"/><g fill="#C79BFF"><circle cx="652" cy="228" r="7"/><circle cx="666" cy="228" r="7"/><circle cx="659" cy="240" r="7"/><circle cx="645" cy="240" r="0"/><circle cx="659" cy="252" r="6"/></g><path d="M756 232q10-12 20 0t20 0 20 0M756 246q10-12 20 0t20 0 20 0" stroke="#7CC4FF" stroke-width="5" fill="none"/><path d="M446 238h44m-10-7 10 7-10 7M572 238h44m-10-7 10 7-10 7M690 238h44m-10-7 10 7-10 7" stroke="#D7F5C0" stroke-width="4" fill="none"/></g>`)}` : ''}
+  ${H('sw','벽 스위치',`<rect x="834" y="236" width="22" height="36" rx="3" fill="#EDE3CB" stroke="#5a3a22" stroke-width="2.5"/><rect x="841" y="${s.dark ? 254 : 243}" width="8" height="11" rx="2" fill="${s.dark ? '#7BE0B0' : '#8E2B22'}"/>`)}
+  </svg>`;
+}
+function renderSim(){
+  const s = simS(), q = simQ(), lv = s.hintLevel[s.q] || 0;
+  clearInterval(timer); timer = setInterval(() => { const c = $('#clock'); if(!c || view !== 'sim') return; c.textContent = fmt(simEl()); if($('#simCrow').hidden) simCrow(false); }, 1000);
+  app.innerHTML = `<div class="hud"><span class="team">${esc(s.team)} · AI 침공</span><span class="clock" id="clock" aria-label="걸린 시간">${fmt(simEl())}</span><span class="simlocks" aria-label="연 자물쇠 ${s.q}개">${SIM_Q.map((_, i) => `<i class="${i < s.q ? 'on' : ''}">${i < s.q ? '🔓' : '🔒'}</i>`).join('')}</span></div><section class="qcard simroom" id="qcard">
+    <div class="qhead"><span class="pill c">2050년, 제로의 방</span><span class="pill">자물쇠 ${s.q + 1} / ${SIM_Q.length}</span></div>
+    <p class="qtext" style="margin-bottom:10px">${esc(q.goal)}</p>
+    <div class="simwrap">${simScene()}</div>
+    <div class="simbar"><span class="lab" style="margin:0">가방</span>${s.items.length ? s.items.map(i => `<button class="simitem${s.hold === i ? ' on' : ''}" data-it="${i}">${SIM_ITEM[i][1]} ${SIM_ITEM[i][0]}</button>`).join('') : '<span class="mini">아직 비어 있어요</span>'}<button class="big alt" id="simNoteBtn">탐정 수첩 (${s.notes.length})</button><button class="sub" id="hintBtn">힌트 보기 (${SIM_HINT - s.hintsUsed}번 남음)</button></div>
+    ${s.hold ? `<p class="simuse">${SIM_ITEM[s.hold][0]}을(를) 들고 있어요. 쓰고 싶은 곳을 눌러 보세요.</p>` : ''}
+    <p class="simcrow" id="simCrow" hidden></p>
+    ${lv ? `<div class="hintbox">${q.hints.slice(0, lv).map((h, i) => `<p><b>힌트 ${i + 1}</b> · ${esc(h)}</p>`).join('')}</div>` : ''}
+  </section>`;
+  const hit = e => { const h = e.target.closest('.hs'); if(h) simClick(h.dataset.id); };
+  $('#simSvg').onclick = hit; $('#simSvg').onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); hit(e); } };
+  document.querySelectorAll('.simitem').forEach(b => b.onclick = () => { const i = b.dataset.it; beep(620, .06); if(i === 'diary'){ simNote('diary'); simModal('낡은 일기장', simDiary()); return; } s.hold = s.hold === i ? '' : i; save(); renderSim(); });
+  $('#simNoteBtn').onclick = () => simModal('탐정 수첩', s.notes.length ? '<p class="mini">찾은 단서가 저절로 적혀요. 제목을 누르면 펼쳐져요.</p>' + s.notes.map(n => `<details class="simnote"><summary>${SIM_NOTE[n][0]}</summary>${SIM_NOTE[n][1]()}</details>`).join('') : '<p>아직 찾은 단서가 없어요. 방 안의 물건을 눌러 보세요.</p>');
+  $('#hintBtn').onclick = simHint;
+  simCrow(false);
+  if(!s.intro){ s.intro = true; s.t = Date.now(); save();
+    simModal('2050년, 불 꺼진 도시', `<p>눈을 뜨니 2050년이다. 창밖에는 빨간 눈의 드론뿐, 사람은 보이지 않는다.</p><p>오래전 사람들은 AI에게 숙제를 다 맡기고, 가짜 영상을 퍼뜨리고, 친구의 정보까지 함부로 넣었다. 그 모습을 그대로 배운 AI <b>"제로"</b>가 도시의 모든 문을 잠가 버렸다.</p><p><b>방 안의 물건을 눌러 단서를 찾고, 시간의 문을 열어 과거를 바로잡아라!</b></p><p class="mini">무엇을 누를 수 있는지는 알려 주지 않아요. 여러 번, 구석구석 살펴보세요.</p>`); $('#simClose').textContent = '조사 시작!'; }
+}
+
+function simHint(){
+  const s = simS(), q = simQ(), lv = s.hintLevel[s.q] || 0, pen = store.settings.penalty;
+  if(lv >= q.hints.length){ toast('이 자물쇠의 힌트는 모두 봤어요'); return; }
+  if(s.hintsUsed >= SIM_HINT){ toast('힌트를 모두 썼어요. 조수 까마귀를 기다려 봐요!'); return; }
+  openModal(`<h2>힌트를 쓸까요?</h2><p>힌트를 쓰면 탈출 기록에 ${pen >= 60 ? Math.round(pen / 6) / 10 + '분' : pen + '초'}이 더해져요.</p><div class="row" style="margin-top:18px"><button class="big" id="mYes">힌트 쓸게요</button><button class="sub" id="mNo">조금 더 찾아볼게요</button></div>`);
+  $('#mYes').onclick = () => { s.hintsUsed++; s.hintLevel[s.q] = lv + 1; save(); closeModal(); beep(520); renderSim(); $('.hintbox').scrollIntoView({block:'nearest'}); };
+  $('#mNo').onclick = closeModal;
+}
+function renderSimView(){
+  const s = store.sim;
+  if(s && s.stage === 'result') return renderSimResult();
+  if(s && s.stage === 'play' && ui.simOn) return renderSim();
+  renderSimHome();
+}
+function renderSimHome(){
+  const s = store.sim, resume = s && s.stage === 'play';
+  app.innerHTML = `<div class="home">
+    <section class="simhero" aria-label="이야기"><p class="j" style="color:#ff8a6a;margin:0;font-size:20px">장면 탐색 방탈출</p>
+      <h2>2050년,<br>AI가 도시를 잠갔다</h2>
+      <p>숙제를 AI에게 다 맡기고, 가짜 영상을 퍼뜨리고, 친구의 정보까지 함부로 넣은 사람들. 그 모습을 그대로 배운 AI <b>"제로"</b>가 모든 문을 잠가 버렸습니다.</p>
+      <p>당신은 2026년에서 온 디지털 탐정. 방 하나를 샅샅이 뒤져 자물쇠 5개를 풀고, 시간의 문을 열어 과거를 바로잡으세요.</p>
+      <div class="rules"><div class="rule"><b>1</b><div>그림 속 물건을 눌러 단서를 찾아요. 무엇을 누를 수 있는지는 비밀이에요.</div></div>
+        <div class="rule"><b>2</b><div>찾은 단서는 탐정 수첩에 저절로 적혀요. 가방 속 물건은 고른 다음 쓸 곳을 눌러요.</div></div>
+        <div class="rule"><b>3</b><div>힌트는 ${SIM_HINT}번까지, 한 번에 ${Math.round(store.settings.penalty / 60 * 10) / 10}분이 더해져요. 답이 틀리면 10초 동안 기다려야 해요.</div></div></div></section>
+    <section class="panel" aria-label="시작하기">
+      ${resume ? `<div class="resume"><p class="j" style="font-size:22px;margin:0 0 8px">"${esc(s.team)}" 모둠이 조사하던 중이에요</p><button class="big alt" id="simResume">이어서 하기</button></div>` : ''}
+      <label class="lab" for="clsIn">반 코드 <span class="mini">(같은 코드끼리 기록판을 함께 써요)</span></label>
+      <input type="text" id="clsIn" maxlength="6" placeholder="예: 1-3" value="${esc((store.cls || '').slice(0, 6))}" style="margin-bottom:14px" autocomplete="off">
+      <label class="lab" for="teamIn">우리 모둠 이름</label>
+      <input type="text" id="teamIn" maxlength="14" placeholder="예: 3모둠 번개탐정" value="${esc(resume ? '' : (s && s.team) || (store.game && store.game.team) || '')}">
+      <button class="big" id="simStart" style="width:100%;margin-top:24px">2050년으로 출발!</button>
+      ${boardUrl() ? '<button class="sub" id="simBoard" style="width:100%;margin-top:12px">AI 침공 기록판 보기</button><div id="board" style="margin-top:12px"></div>' : ''}
+    </section></div>`;
+  const cls = () => { store.cls = clsNorm($('#clsIn').value).slice(0, 6); save(); return store.cls; };
+  if(resume) $('#simResume').onclick = () => { ui.simOn = true; renderSim(); };
+  if($('#simBoard')) $('#simBoard').onclick = () => { if(!cls()){ toast('반 코드를 먼저 써 주세요'); return; } loadBoard(simCls(store.cls), ''); };
+  $('#simStart').onclick = () => {
+    const team = $('#teamIn').value.trim();
+    if(!cls() && boardUrl()){ toast('반 코드를 먼저 써 주세요'); $('#clsIn').focus(); return; }
+    if(!team){ toast('모둠 이름을 먼저 써 주세요'); $('#teamIn').focus(); return; }
+    const go = () => { clearInterval(boardTimer); store.sim = {stage:'play', team, cls:store.cls, q:0, start:Date.now(), finished:null, hintsUsed:0, hintLevel:{}, miss:{}, notes:[], items:[], hold:'', dark:false, lens:false, bat:false, moved:{}, t:Date.now(), intro:false, sent:false}; ui = {sel:[], order:[], fb:'', fbCls:'', simOn:true}; save(); beep(880, .2); renderSim(); window.scrollTo(0, 0); };
+    if(resume) askNew(go); else go();
+  };
+}
+function renderSimResult(){
+  const s = simS(), raw = simEl(), total = raw + s.hintsUsed * store.settings.penalty, wrong = Object.values(s.miss).reduce((x, y) => x + y, 0);
+  app.innerHTML = `<section class="panel result"><p class="j" style="color:var(--coral-d);font-size:24px;margin:0">과거를 바로잡았다!</p>
+    <h2 style="font-size:clamp(32px,4vw,46px);margin-top:8px">${s.cls ? '[' + esc(s.cls) + '] ' : ''}${esc(s.team)} · 미래를 구한 탐정</h2>
+    <p class="time">${fmt(total)}</p><p>걸린 시간 ${fmt(raw)} + 힌트 ${s.hintsUsed}번 · 틀린 횟수 ${wrong}번</p>
+    <div class="simpaper" style="text-align:left">${esc(SIM_Q[4].explain)}</div>
+    <h3 style="font-size:24px;margin-top:22px;text-align:left">우리가 연 자물쇠</h3>
+    <div class="wlist">${SIM_Q.map((q, i) => `<div class="wq"><div class="wqh"><b>자물쇠 ${i + 1}</b><span>${s.miss[i] ? s.miss[i] + '번 틀림' : '한 번에 성공'}${s.hintLevel[i] ? ' · 힌트 ' + s.hintLevel[i] + '번' : ''}</span></div><p>${esc(q.text)}</p><p class="wqa">정답: <b>${esc(q.ansT)}</b></p>${i < 4 ? `<p class="mini">${esc(q.explain)}</p>` : ''}</div>`).join('')}</div>
+    <h3 style="font-size:24px;margin-top:22px;text-align:left">함께 이야기해요</h3><p style="text-align:left">2050년을 막으려면 나는 오늘부터 AI를 어떻게 쓰면 좋을까요? 세 가지 약속 중 내가 가장 지키기 어려운 것은 무엇인가요?</p>
+    ${boardUrl() ? `<h3 style="font-size:24px;margin-top:22px;text-align:left">AI 침공 기록판</h3><p class="mini" id="sendMsg" style="text-align:left"></p><div id="board"></div>` : ''}
+    <div class="row" style="justify-content:center;margin-top:18px"><button class="big alt" id="simAgain">처음 화면으로</button></div></section>`;
+  $('#simAgain').onclick = () => { clearInterval(boardTimer); s.stage = 'home'; save(); renderSimHome(); };
+  if(!boardUrl()) return;
+  const c = simCls(s.cls), send = () => sendRecord({cls:c, team:s.team, set:'e', total:Math.round(total), raw:Math.round(raw), hints:s.hintsUsed, wrong}).then(ok => {
+    if(ok){ s.sent = true; save(); }
+    const m = $('#sendMsg'); if(!m) return;
+    if(ok){ m.textContent = '기록을 올렸어요.'; loadBoard(c, s.team); }
+    else{ m.innerHTML = '기록을 올리지 못했어요. <button class="sub" id="resend">다시 올리기</button>'; $('#resend').onclick = send; } });
+  if(!s.sent) send(); else loadBoard(c, s.team);
+}
+
 /* ================= 우리 팀 문제 만들기 ================= */
 let draft = null, editIdx = -1;
 const emptyDraft = () => ({topic:0, type:'choice', text:'', options:['','','',''], answer:0, accept:'', hints:['','',''], trap:'', ai:'', explain:''});
@@ -1110,7 +1422,7 @@ $('#teacherBtn').onclick = () => {
   $('#tSave').onclick = () => { const l = parseInt($('#tLimit').value, 10), p = parseInt($('#tPen').value, 10); if(!(l >= 5 && l <= 90) || !(p >= 0 && p <= 300)){ $('#tMsg').textContent = '제한 시간은 5~90분, 추가 시간은 0~300초로 써 주세요.'; return; } const bu = $('#tBoard').value.trim(); if(bu && !/^https:\/\/script\.google\.com\//.test(bu)){ $('#tMsg').textContent = '기록판 주소는 https://script.google.com/ 으로 시작해야 해요.'; return; } s.board = bu; s.limit = l; s.penalty = p; save(); closeModal(); toast('설정을 저장했어요'); setView(view); };
   let arm = '';
   const twice = (key, label, fn) => () => { if(arm !== key){ arm = key; $('#tMsg').textContent = `한 번 더 누르면 ${label}.`; return; } fn(); save(); closeModal(); toast('지웠어요'); setView(view); };
-  $('#tGame').onclick = twice('g', '탈출 기록이 지워져요', () => { store.game = null; });
+  $('#tGame').onclick = twice('g', '탈출 기록이 지워져요', () => { store.game = null; store.sim = null; });
   $('#tProb').onclick = twice('p', '팀 문제와 별점이 모두 지워져요', () => { store.problems = []; store.ratings = []; draft = null; editIdx = -1; swap = null; });
   $('#tExp').onclick = () => exportBox(store.problems, '이 노트북의 문제');
   $('#tImp').onclick = importBox;
